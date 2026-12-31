@@ -23,10 +23,10 @@
     <header class="sticky top-0 z-30 bg-slate-900 text-white shadow-md">
         <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
             <div class="flex items-center gap-3 min-w-0">
-                <!-- Logo Aghna Photography: otomatis pakai logo.png jika sudah di-upload ke GitHub, fallback ke inisial AP -->
+                <!-- Logo Aghna Photography: pakai logo.png dari repo GitHub, fallback ke inisial AP jika gagal dimuat -->
                 <div class="w-10 h-10 rounded-xl bg-amber-400 text-slate-900 flex items-center justify-center font-extrabold text-lg shrink-0 shadow overflow-hidden">
-                    <img src="logo.png" alt="AP" class="w-full h-full object-contain bg-white p-0.5">
-                    <span class="hidden">AP</span>
+                    <img id="brand-logo" src="logo.png" alt="" class="w-full h-full object-contain bg-white p-0.5" onerror="this.remove(); document.getElementById('brand-fallback').classList.remove('hidden');">
+                    <span id="brand-fallback" class="hidden">AP</span>
                 </div>
                 <div class="min-w-0">
                     <h1 class="text-sm sm:text-base font-bold tracking-tight truncate">Aghna Photography</h1>
@@ -417,7 +417,6 @@
         }
 
         function renderJobs() {
-            // Render Ringkasan Bulan Dipilih
             const monthTitle = document.getElementById('selected-month-title');
             const monthCount = document.getElementById('selected-month-count');
             const monthListEl = document.getElementById('selected-month-jobs');
@@ -439,7 +438,6 @@
                 }
             }
 
-            // Render Semua Job Tahun Aktif
             const allContainer = document.getElementById('all-jobs-container');
             if (allContainer) {
                 const q = (document.getElementById('search-job-input')?.value || '').trim().toLowerCase();
