@@ -23,10 +23,8 @@
     <header class="sticky top-0 z-30 bg-slate-900 text-white shadow-md">
         <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
             <div class="flex items-center gap-3 min-w-0">
-                <!-- Logo Aghna Photography: pakai logo.png dari repo GitHub, fallback ke inisial AP jika gagal dimuat -->
-                <div class="w-10 h-10 rounded-xl bg-amber-400 text-slate-900 flex items-center justify-center font-extrabold text-lg shrink-0 shadow overflow-hidden">
-                    <img id="brand-logo" src="logo.png" alt="" class="w-full h-full object-cover scale-125" onerror="this.remove(); document.getElementById('brand-fallback').classList.remove('hidden');">
-                    <span id="brand-fallback" class="hidden">AP</span>
+                <div class="w-10 h-10 rounded-xl bg-amber-400 text-slate-900 flex items-center justify-center font-extrabold text-lg shrink-0 shadow">
+                    AP
                 </div>
                 <div class="min-w-0">
                     <h1 class="text-sm sm:text-base font-bold tracking-tight truncate">Aghna Photography</h1>
@@ -65,17 +63,62 @@
             </div>
         </section>
 
-        <!-- Ringkasan Bulan Dipilih (Nyaman di HP) -->
-        <section id="selected-month-summary" class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm space-y-3">
-            <div class="flex items-center justify-between gap-2">
+        <!-- Kalender Harian Bulan Terpilih (Klik Per Tanggal) -->
+        <section id="selected-month-summary" class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
                 <div>
-                    <p class="text-[11px] font-semibold uppercase tracking-wider text-amber-600">Ringkasan Bulan Dipilih</p>
+                    <p class="text-[11px] font-semibold uppercase tracking-wider text-amber-600">Kalender Harian (Klik Tanggal)</p>
                     <h2 id="selected-month-title" class="text-base sm:text-lg font-extrabold text-slate-900">Januari 2027</h2>
                 </div>
-                <span id="selected-month-count" class="px-2.5 py-1 rounded-full bg-slate-900 text-amber-300 text-xs font-bold">0 Job</span>
+                <div class="flex items-center gap-2">
+                    <span id="selected-month-count" class="px-2.5 py-1 rounded-full bg-slate-900 text-amber-300 text-xs font-bold">0 Job</span>
+                    <button type="button" onclick="openJobModal('', selectedDateISO)" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-900 text-xs font-bold transition">
+                        <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+                        <span>Job di Tanggal Ini</span>
+                    </button>
+                </div>
             </div>
-            <div id="selected-month-jobs" class="space-y-2">
-                <!-- Daftar job bulan terpilih dirender lewat JS -->
+
+            <!-- Header Hari (Sen - Min) -->
+            <div class="grid grid-cols-7 gap-1.5 text-center text-[11px] font-bold text-slate-500">
+                <div>Sen</div>
+                <div>Sel</div>
+                <div>Rab</div>
+                <div>Kam</div>
+                <div>Jum</div>
+                <div>Sab</div>
+                <div class="text-rose-600">Min</div>
+            </div>
+
+            <!-- Grid Tanggal -->
+            <div id="month-days-grid" class="grid grid-cols-7 gap-1.5">
+                <!-- Tanggal dirender lewat JS -->
+            </div>
+
+            <!-- Legenda Warna Jumlah Job -->
+            <div class="flex flex-wrap items-center gap-2 pt-1 text-[11px] text-slate-600">
+                <span class="font-semibold text-slate-700">Warna kepadatan:</span>
+                <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-white border border-slate-300 text-slate-700">0: Putih</span>
+                <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-emerald-200 text-emerald-950 font-semibold">1: Hijau</span>
+                <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-amber-200 text-amber-950 font-semibold">2: Kuning</span>
+                <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-sky-200 text-sky-950 font-semibold">3: Biru</span>
+                <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-pink-200 text-pink-950 font-semibold">4: Merah Muda</span>
+                <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-rose-300 text-rose-950 font-semibold">5: Merah</span>
+                <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-yellow-400 text-slate-950 font-bold">6: Emas</span>
+                <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-purple-300 text-purple-950 font-bold">7+: Ungu</span>
+            </div>
+
+            <!-- Daftar Job Tanggal Terpilih -->
+            <div class="pt-3 border-t border-slate-100 space-y-2.5">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <h3 id="selected-date-heading" class="text-sm font-extrabold text-slate-900">Jadwal Tanggal -</h3>
+                    <button id="btn-show-month-all" type="button" onclick="toggleShowAllMonthJobs()" class="text-xs font-bold text-amber-700 hover:underline">
+                        Lihat semua job bulan ini
+                    </button>
+                </div>
+                <div id="selected-month-jobs" class="space-y-2">
+                    <!-- Daftar job dirender lewat JS -->
+                </div>
             </div>
         </section>
 
@@ -89,7 +132,7 @@
             <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm space-y-3">
                 <div class="flex flex-wrap items-center justify-between gap-2">
                     <h2 class="text-base font-extrabold text-slate-900">Semua Job Tahun <span id="list-year-label">2027</span></h2>
-                    <input id="search-job-input" type="text" oninput="renderJobs()" placeholder="Cari klien / lokasi / tim..." class="w-full sm:w-64 px-3 py-2 rounded-xl border border-slate-200 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-amber-400">
+                    <input id="search-job-input" type="text" oninput="renderJobs()" placeholder="Cari vendor / klien / paket / MC / hiburan / alamat / tim..." class="w-full sm:w-72 px-3 py-2 rounded-xl border border-slate-200 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-amber-400">
                 </div>
                 <div id="all-jobs-container" class="space-y-2">
                     <!-- Semua job dirender lewat JS -->
@@ -98,31 +141,10 @@
         </section>
     </main>
 
-    <!-- Footer Sinkronisasi & Backup -->
-    <footer class="mt-8 border-t border-slate-200 bg-white py-5 text-center space-y-3">
-        <div class="flex flex-wrap items-center justify-center gap-2 px-4">
-            <button type="button" onclick="syncRemoteJobs(true)" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-900 text-amber-300 hover:bg-slate-800 font-semibold text-xs transition">
-                <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
-                <span>Sync Link Otomatis</span>
-            </button>
-            <button type="button" onclick="exportJobsJson()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 font-semibold text-xs transition">
-                <i data-lucide="download" class="w-3.5 h-3.5"></i>
-                <span>Export JSON</span>
-            </button>
-            <label for="import-json-input" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 font-semibold text-xs cursor-pointer transition">
-                <i data-lucide="upload" class="w-3.5 h-3.5"></i>
-                <span>Import JSON</span>
-            </label>
-            <input id="import-json-input" type="file" accept="application/json,.json" class="hidden" onchange="importJobsJson(event)">
-        </div>
-        <p id="sync-status-label" class="text-[11px] text-slate-500 px-4">Mode lokal aktif (atur REMOTE_FEED_URL atau ?feed=URL_JSON di link WA)</p>
-        <p class="text-[11px] text-slate-400">Aghna Photography • Jadwal Job Harian & Tahunan</p>
-    </footer>
-
     <!-- Modal Tambah / Edit Job -->
     <div id="job-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 p-4 backdrop-blur-sm">
-        <div class="bg-white rounded-2xl w-full max-w-md max-h-[90vh] overflow-y-auto shadow-2xl border border-slate-200">
-            <div class="sticky top-0 bg-white px-4 py-3 border-b border-slate-100 flex items-center justify-between">
+        <div class="bg-white rounded-2xl w-full max-w-2xl max-h-[90vh] overflow-y-auto overflow-x-hidden shadow-2xl border border-slate-200">
+            <div class="sticky top-0 z-10 bg-white px-4 py-3 border-b border-slate-100 flex items-center justify-between">
                 <h3 id="modal-title" class="text-base font-extrabold text-slate-900">Tambah Job Baru</h3>
                 <button type="button" onclick="closeJobModal()" class="p-1.5 rounded-lg hover:bg-slate-100 text-slate-500">
                     <i data-lucide="x" class="w-4 h-4"></i>
@@ -130,42 +152,163 @@
             </div>
             <form id="job-form" onsubmit="handleSaveJob(event)" class="p-4 space-y-3">
                 <input type="hidden" id="job-id">
-                <div class="grid grid-cols-2 gap-3">
-                    <div>
-                        <label class="block text-xs font-semibold text-slate-700 mb-1">Tanggal</label>
-                        <input id="job-date" type="date" required class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-amber-400">
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    <div class="min-w-0">
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Tanggal *</label>
+                        <input id="job-date" type="date" required class="w-full min-w-0 px-3 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-amber-400">
                     </div>
-                    <div>
-                        <label class="block text-xs font-semibold text-slate-700 mb-1">Jam</label>
-                        <input id="job-time" type="time" value="08:00" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-amber-400">
+                    <div class="min-w-0">
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Jam Mulai <span class="text-slate-400 font-normal">(opsional)</span></label>
+                        <input id="job-start-time" type="time" class="w-full min-w-0 px-3 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-amber-400">
+                    </div>
+                    <div class="min-w-0">
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Jam Selesai <span class="text-slate-400 font-normal">(opsional)</span></label>
+                        <input id="job-end-time" type="time" class="w-full min-w-0 px-3 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-amber-400">
                     </div>
                 </div>
-                <div>
-                    <label class="block text-xs font-semibold text-slate-700 mb-1">Nama Klien / Vendor</label>
-                    <input id="job-client" type="text" required placeholder="Contoh: Pernikahan Rina & Budi" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-amber-400">
-                </div>
-                <div class="grid grid-cols-2 gap-3">
-                    <div>
-                        <label class="block text-xs font-semibold text-slate-700 mb-1">Kategori / Paket</label>
-                        <input id="job-package" type="text" placeholder="Wedding / Prewed / Akad" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-amber-400">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div class="min-w-0">
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Jam Akad / Acara <span class="text-slate-400 font-normal">(opsional)</span></label>
+                        <input id="job-akad-time" type="time" class="w-full min-w-0 px-3 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-amber-400">
                     </div>
-                    <div>
+                    <div class="min-w-0">
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Jam Kedatangan CPP & Keluarga <span class="text-slate-400 font-normal">(opsional)</span></label>
+                        <input id="job-cpp-time" type="time" class="w-full min-w-0 px-3 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-amber-400">
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div class="min-w-0">
                         <label class="block text-xs font-semibold text-slate-700 mb-1">Status</label>
-                        <select id="job-status" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-amber-400 bg-white">
+                        <select id="job-status" class="w-full min-w-0 px-3 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-amber-400">
                             <option value="Booking">Booking</option>
                             <option value="DP">DP</option>
                             <option value="Lunas">Lunas</option>
                             <option value="Selesai">Selesai</option>
                         </select>
                     </div>
+                    <div class="min-w-0">
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Vendor / Klien *</label>
+                        <input id="job-vendor" type="text" required placeholder="Contoh: WO Melati / Rina & Dimas" class="w-full min-w-0 px-3 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-amber-400">
+                    </div>
+                </div>
+                <div class="min-w-0">
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">Nama Klien <span class="text-slate-400 font-normal">(opsional)</span></label>
+                    <input id="job-client" type="text" placeholder="Contoh: Rina & Dimas" class="w-full min-w-0 px-3 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-amber-400">
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Kategori</label>
+                        <select id="job-category" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-amber-400">
+                            <option value="">Pilih kategori...</option>
+                            <option value="Engagement">Engagement</option>
+                            <option value="Akad">Akad</option>
+                            <option value="Wedding">Wedding</option>
+                            <option value="Birthday">Birthday</option>
+                            <option value="Graduation">Graduation</option>
+                            <option value="Couple">Couple</option>
+                            <option value="Prewedding">Prewedding</option>
+                            <option value="Maternity">Maternity</option>
+                            <option value="Aqiqah">Aqiqah</option>
+                            <option value="Khitanan">Khitanan</option>
+                            <option value="Acara Lainnya">Acara Lainnya</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Nama Paket yang Dipilih Klien / Vendor</label>
+                        <input id="job-package" type="text" placeholder="Contoh: Paket Gold Wedding" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-amber-400">
+                    </div>
                 </div>
                 <div>
-                    <label class="block text-xs font-semibold text-slate-700 mb-1">Lokasi</label>
-                    <input id="job-location" type="text" placeholder="Gedung / Alamat lengkap" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-amber-400">
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">Pemandu Acara (MC)</label>
+                    <select id="job-mc" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-amber-400">
+                        <option value="">Pilih...</option>
+                        <option value="Ada">Ada</option>
+                        <option value="Tidak Ada">Tidak Ada</option>
+                    </select>
                 </div>
                 <div>
-                    <label class="block text-xs font-semibold text-slate-700 mb-1">Tim / Fotografer</label>
-                    <input id="job-team" type="text" placeholder="Contoh: Andi, Raka, Tim Video" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-amber-400">
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">Hiburan / Adat</label>
+                    <div class="rounded-xl border border-slate-200 p-2.5 bg-slate-50/70 space-y-2">
+                        <div class="grid grid-cols-2 gap-1.5 text-xs text-slate-700">
+                            <label class="inline-flex items-center gap-2 cursor-pointer"><input type="checkbox" name="job-entertainment" value="Lengser" class="rounded border-slate-300 text-amber-500">Lengser</label>
+                            <label class="inline-flex items-center gap-2 cursor-pointer"><input type="checkbox" name="job-entertainment" value="Organ Tunggal" class="rounded border-slate-300 text-amber-500">Organ Tunggal</label>
+                            <label class="inline-flex items-center gap-2 cursor-pointer"><input type="checkbox" name="job-entertainment" value="Marawis / Hadroh" class="rounded border-slate-300 text-amber-500">Marawis / Hadroh</label>
+                            <label class="inline-flex items-center gap-2 cursor-pointer"><input type="checkbox" name="job-entertainment" value="Seni Topeng" class="rounded border-slate-300 text-amber-500">Seni Topeng</label>
+                            <label class="inline-flex items-center gap-2 cursor-pointer"><input type="checkbox" name="job-entertainment" value="Odong-odong" class="rounded border-slate-300 text-amber-500">Odong-odong</label>
+                            <label class="inline-flex items-center gap-2 cursor-pointer"><input id="job-entertainment-other-checkbox" type="checkbox" name="job-entertainment" value="Lainnya" onchange="toggleCustomEntertainmentInput()" class="rounded border-slate-300 text-amber-500">Lainnya</label>
+                        </div>
+                        <input id="job-entertainment-other" type="text" placeholder="Sebutkan hiburan / adat lainnya..." class="hidden w-full px-3 py-1.5 rounded-lg border border-slate-200 bg-white text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-amber-400">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">Videography</label>
+                    <div class="rounded-xl border border-slate-200 p-2.5 bg-slate-50/70 space-y-2 text-xs text-slate-700">
+                        <div class="space-y-1">
+                            <label class="inline-flex items-center gap-2 cursor-pointer"><input id="job-video-shooting-cb" type="checkbox" onchange="toggleVideographyVendorInputs()" class="rounded border-slate-300 text-amber-500">Video Shooting</label>
+                            <input id="job-video-shooting-vendor" type="text" placeholder="Vendor Video Shooting (opsional)" class="hidden w-full px-3 py-1.5 rounded-lg border border-slate-200 bg-white text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-amber-400">
+                        </div>
+                        <div class="space-y-1">
+                            <label class="inline-flex items-center gap-2 cursor-pointer"><input id="job-cinematic-cb" type="checkbox" onchange="toggleVideographyVendorInputs()" class="rounded border-slate-300 text-amber-500">Cinematic</label>
+                            <input id="job-cinematic-vendor" type="text" placeholder="Vendor Cinematic (opsional)" class="hidden w-full px-3 py-1.5 rounded-lg border border-slate-200 bg-white text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-amber-400">
+                        </div>
+                        <div class="space-y-1">
+                            <label class="inline-flex items-center gap-2 cursor-pointer"><input id="job-wcc-cb" type="checkbox" onchange="toggleVideographyVendorInputs()" class="rounded border-slate-300 text-amber-500">WCC</label>
+                            <input id="job-wcc-vendor" type="text" placeholder="Vendor WCC (opsional)" class="hidden w-full px-3 py-1.5 rounded-lg border border-slate-200 bg-white text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-amber-400">
+                        </div>
+                        <div class="space-y-1">
+                            <label class="inline-flex items-center gap-2 cursor-pointer"><input id="job-live-streaming-cb" type="checkbox" onchange="toggleVideographyVendorInputs()" class="rounded border-slate-300 text-amber-500">Live Streaming</label>
+                            <input id="job-live-streaming-vendor" type="text" placeholder="Vendor Live Streaming (opsional)" class="hidden w-full px-3 py-1.5 rounded-lg border border-slate-200 bg-white text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-amber-400">
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">Alamat</label>
+                    <div class="rounded-xl border border-slate-200 p-2.5 bg-slate-50/70 grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                        <div>
+                            <label class="block text-[11px] font-semibold text-slate-600 mb-1">Dusun / Kp.</label>
+                            <input id="job-address-dusun" type="text" placeholder="Contoh: Kp. Sukamaju" class="w-full px-3 py-1.5 rounded-lg border border-slate-200 bg-white text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-amber-400">
+                        </div>
+                        <div>
+                            <label class="block text-[11px] font-semibold text-slate-600 mb-1">RT / RW</label>
+                            <input id="job-address-rtrw" type="text" placeholder="Contoh: 002 / 005" class="w-full px-3 py-1.5 rounded-lg border border-slate-200 bg-white text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-amber-400">
+                        </div>
+                        <div>
+                            <label class="block text-[11px] font-semibold text-slate-600 mb-1">Desa</label>
+                            <input id="job-address-desa" type="text" placeholder="Contoh: Amansari" class="w-full px-3 py-1.5 rounded-lg border border-slate-200 bg-white text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-amber-400">
+                        </div>
+                        <div>
+                            <label class="block text-[11px] font-semibold text-slate-600 mb-1">Kec.</label>
+                            <input id="job-address-kec" type="text" placeholder="Contoh: Rengasdengklok" class="w-full px-3 py-1.5 rounded-lg border border-slate-200 bg-white text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-amber-400">
+                        </div>
+                        <div>
+                            <label class="block text-[11px] font-semibold text-slate-600 mb-1">Kab.</label>
+                            <input id="job-address-kab" type="text" placeholder="Contoh: Karawang" class="w-full px-3 py-1.5 rounded-lg border border-slate-200 bg-white text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-amber-400">
+                        </div>
+                        <div>
+                            <label class="block text-[11px] font-semibold text-slate-600 mb-1">Provinsi</label>
+                            <input id="job-address-provinsi" type="text" placeholder="Contoh: Jawa Barat" class="w-full px-3 py-1.5 rounded-lg border border-slate-200 bg-white text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-amber-400">
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">Share Lok <span class="text-slate-400 font-normal">(link Maps / koordinat)</span></label>
+                    <input id="job-share-loc" type="text" placeholder="Contoh: https://maps.app.goo.gl/... atau -6.301, 107.301" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-amber-400">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">Fotografer</label>
+                    <select id="job-team" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-amber-400">
+                        <option value="">Pilih fotografer...</option>
+                        <option value="Bose">Bose</option>
+                        <option value="Agas">Agas</option>
+                        <option value="Anjelo">Anjelo</option>
+                        <option value="Bose & Agas">Bose & Agas</option>
+                        <option value="Bose & Anjelo">Bose & Anjelo</option>
+                        <option value="Agas & Anjelo">Agas & Anjelo</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">Freelance Fotografer <span class="text-slate-400 font-normal">(opsional)</span></label>
+                    <input id="job-freelance-photographer" type="text" placeholder="Nama fotografer freelance (opsional)" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-amber-400">
                 </div>
                 <div>
                     <label class="block text-xs font-semibold text-slate-700 mb-1">Catatan</label>
@@ -184,8 +327,6 @@
 
     <script>
         const STORAGE_KEY = 'aghna_photography_jobs_v2';
-        // Opsional: isi URL feed JSON/Google Apps Script (GET mengembalikan array jobs atau { jobs: [...] })
-        const REMOTE_FEED_URL = '';
         const MONTHS_ID = [
             'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni',
             'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'
@@ -194,6 +335,8 @@
         let jobs = [];
         let activeYear = new Date().getFullYear();
         let selectedMonth = new Date().getMonth();
+        let selectedDateISO = getTodayISO();
+        let showAllMonthJobs = false;
         let viewMode = 'calendar';
 
         function getTodayISO() {
@@ -212,17 +355,156 @@
         }
 
         function normalizeJob(raw) {
+            const legacyTime = raw.time || '';
+            let startTime = raw.startTime || raw.start_time || '';
+            let endTime = raw.endTime || raw.end_time || '';
+            if (!startTime && legacyTime.includes('-')) {
+                const parts = legacyTime.split('-').map(s => s.trim());
+                startTime = parts[0] || '';
+                endTime = parts[1] || '';
+            } else if (!startTime && legacyTime) {
+                startTime = legacyTime;
+            }
+
+            const vendor = (raw.vendor || raw.vendorName || raw.client || raw.vendorClient || raw.title || 'Tanpa Vendor').trim();
+            const client = (raw.clientName || raw.bride || (raw.vendor ? (raw.client || '') : '')).trim();
+
+            const rawVideo = raw.videography && typeof raw.videography === 'object' ? raw.videography : {};
+            const legacyVideoText = String(raw.videoWcc || raw.video_wcc || '').trim();
+
+            const videoShootingEnabled = typeof rawVideo.videoShooting === 'boolean'
+                ? rawVideo.videoShooting
+                : /video shooting/i.test(legacyVideoText);
+            const cinematicEnabled = typeof rawVideo.cinematic === 'boolean'
+                ? rawVideo.cinematic
+                : /cinematic/i.test(legacyVideoText);
+            const wccEnabled = typeof rawVideo.wcc === 'boolean'
+                ? rawVideo.wcc
+                : /wcc/i.test(legacyVideoText);
+            const liveStreamingEnabled = typeof rawVideo.liveStreaming === 'boolean'
+                ? rawVideo.liveStreaming
+                : /live\s*streaming/i.test(legacyVideoText);
+
+            const videoShootingVendor = String(rawVideo.videoShootingVendor || '').trim();
+            const cinematicVendor = String(rawVideo.cinematicVendor || '').trim();
+            const wccVendor = String(rawVideo.wccVendor || '').trim();
+            const liveStreamingVendor = String(rawVideo.liveStreamingVendor || '').trim();
+
+            const fallbackText = [
+                videoShootingEnabled ? (videoShootingVendor ? `Video Shooting (${videoShootingVendor})` : 'Video Shooting') : '',
+                cinematicEnabled ? (cinematicVendor ? `Cinematic (${cinematicVendor})` : 'Cinematic') : '',
+                wccEnabled ? (wccVendor ? `WCC (${wccVendor})` : 'WCC') : '',
+                liveStreamingEnabled ? (liveStreamingVendor ? `Live Streaming (${liveStreamingVendor})` : 'Live Streaming') : ''
+            ].filter(Boolean).join(', ') || legacyVideoText;
+
+            const rawAddr = raw.address && typeof raw.address === 'object' ? raw.address : {};
+            const legacyLocation = String(raw.location || '').trim();
+            const addrDusun = String(rawAddr.dusun || raw.dusun || '').trim();
+            const addrRtRw = String(rawAddr.rtRw || raw.rt_rw || raw.rtrw || '').trim();
+            const addrDesa = String(rawAddr.desa || raw.desa || '').trim();
+            const addrKec = String(rawAddr.kec || raw.kecamatan || '').trim();
+            const addrKab = String(rawAddr.kab || raw.kabupaten || '').trim();
+            const addrProvinsi = String(rawAddr.provinsi || raw.province || '').trim();
+
+            const hasStructuredAddr = Boolean(addrDusun || addrRtRw || addrDesa || addrKec || addrKab || addrProvinsi);
+            const addressObj = {
+                dusun: addrDusun || (!hasStructuredAddr ? legacyLocation : ''),
+                rtRw: addrRtRw,
+                desa: addrDesa,
+                kec: addrKec,
+                kab: addrKab,
+                provinsi: addrProvinsi
+            };
+
+            const computedLocation = [
+                addressObj.dusun ? `Kp./Dusun ${addressObj.dusun}` : '',
+                addressObj.rtRw ? `RT/RW ${addressObj.rtRw}` : '',
+                addressObj.desa ? `Desa ${addressObj.desa}` : '',
+                addressObj.kec ? `Kec. ${addressObj.kec}` : '',
+                addressObj.kab ? `Kab. ${addressObj.kab}` : '',
+                addressObj.provinsi || ''
+            ].filter(Boolean).join(', ');
+
             return {
                 id: raw.id || `job_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
                 date: raw.date || getTodayISO(),
-                time: raw.time || '08:00',
-                client: raw.client || raw.title || 'Tanpa Nama',
+                startTime,
+                endTime,
+                akadTime: (raw.akadTime || raw.akad_time || raw.jamAkad || '').trim(),
+                cppArrivalTime: (raw.cppArrivalTime || raw.cpp_arrival_time || raw.jamCpp || '').trim(),
+                vendor: vendor || 'Tanpa Vendor',
+                client,
+                category: raw.category || '',
                 pkg: raw.pkg || raw.package || '',
+                mc: raw.mc || raw.host || '',
+                entertainment: Array.isArray(raw.entertainment)
+                    ? raw.entertainment.map(v => String(v || '').trim()).filter(Boolean).join(', ')
+                    : (raw.entertainment || raw.adat || ''),
+                videography: {
+                    videoShooting: videoShootingEnabled,
+                    videoShootingVendor,
+                    cinematic: cinematicEnabled,
+                    cinematicVendor,
+                    wcc: wccEnabled,
+                    wccVendor,
+                    liveStreaming: liveStreamingEnabled,
+                    liveStreamingVendor
+                },
+                videoWcc: fallbackText,
                 status: raw.status || 'Booking',
-                location: raw.location || '',
+                address: addressObj,
+                location: computedLocation || legacyLocation,
+                shareLoc: String(raw.shareLoc || raw.share_loc || raw.mapsUrl || raw.maps_url || '').trim(),
                 team: raw.team || raw.photographer || '',
+                freelancePhotographer: String(raw.freelancePhotographer || raw.freelance_photographer || raw.freelanceTeam || '').trim(),
                 notes: raw.notes || ''
             };
+        }
+
+        function formatAddressSummary(job) {
+            const addr = job.address || {};
+            const parts = [
+                addr.dusun ? `Dusun/Kp. ${addr.dusun}` : '',
+                addr.rtRw ? `RT/RW ${addr.rtRw}` : '',
+                addr.desa ? `Desa ${addr.desa}` : '',
+                addr.kec ? `Kec. ${addr.kec}` : '',
+                addr.kab ? `Kab. ${addr.kab}` : '',
+                addr.provinsi ? `Prov. ${addr.provinsi}` : ''
+            ].filter(Boolean);
+            return parts.join(', ') || (job.location || '').trim();
+        }
+
+        function buildShareLocUrl(rawShareLoc, fallbackLocation = '') {
+            const val = String(rawShareLoc || '').trim();
+            if (val) {
+                if (/^https?:\/\//i.test(val)) return val;
+                const coordMatch = val.match(/^(-?\d+(?:\.\d+)?)\s*,\s*(-?\d+(?:\.\d+)?)$/);
+                if (coordMatch) {
+                    return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${coordMatch[1]},${coordMatch[2]}`)}`;
+                }
+                return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(val)}`;
+            }
+            return '';
+        }
+
+        function formatVideographySummary(job) {
+            const v = job.videography || {};
+            const items = [];
+            if (v.videoShooting) items.push(v.videoShootingVendor ? `Video Shooting (${v.videoShootingVendor})` : 'Video Shooting');
+            if (v.cinematic) items.push(v.cinematicVendor ? `Cinematic (${v.cinematicVendor})` : 'Cinematic');
+            if (v.wcc) items.push(v.wccVendor ? `WCC (${v.wccVendor})` : 'WCC');
+            if (v.liveStreaming) items.push(v.liveStreamingVendor ? `Live Streaming (${v.liveStreamingVendor})` : 'Live Streaming');
+            if (items.length > 0) return items.join(', ');
+            return (job.videoWcc || '').trim();
+        }
+
+        function formatTimeRange(job) {
+            const s = (job.startTime || '').trim();
+            const e = (job.endTime || '').trim();
+            if (s && e) return `${s} – ${e}`;
+            if (s) return `Mulai ${s}`;
+            if (e) return `Selesai ${e}`;
+            return 'Jam menyusul (H-1)';
         }
 
         function loadJobs() {
@@ -254,50 +536,6 @@
             window.__toastTimer = setTimeout(() => el.classList.add('hidden'), 2600);
         }
 
-        function setSyncStatus(text) {
-            const el = document.getElementById('sync-status-label');
-            if (el) el.textContent = text;
-        }
-
-        function getEffectiveFeedUrl() {
-            const params = new URLSearchParams(window.location.search);
-            const fromQuery = (params.get('feed') || '').trim();
-            if (fromQuery && /^https?:\/\//i.test(fromQuery)) return fromQuery;
-            return (REMOTE_FEED_URL || '').trim();
-        }
-
-        async function syncRemoteJobs(showFeedback = false) {
-            const feedUrl = getEffectiveFeedUrl();
-            if (!feedUrl) {
-                setSyncStatus('Mode lokal aktif (bisa pakai ?feed=URL_JSON di link WA)');
-                if (showFeedback) showToast('Belum ada URL feed. Tambahkan ?feed=... di link WA');
-                return;
-            }
-
-            try {
-                setSyncStatus('Menyinkronkan jadwal dari link...');
-                const sep = feedUrl.includes('?') ? '&' : '?';
-                const res = await fetch(`${feedUrl}${sep}_t=${Date.now()}`, { cache: 'no-store' });
-                if (!res.ok) throw new Error(`HTTP ${res.status}`);
-
-                const parsed = await res.json();
-                const rawList = Array.isArray(parsed) ? parsed : (Array.isArray(parsed.jobs) ? parsed.jobs : null);
-                if (!rawList) throw new Error('Format feed tidak valid');
-
-                jobs = rawList.map(normalizeJob);
-                saveJobs();
-                renderCalendar();
-                renderJobs();
-                const jam = new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
-                setSyncStatus(`Terhubung ke feed • Update terakhir ${jam}`);
-                if (showFeedback) showToast(`Sinkronisasi berhasil (${jobs.length} job)`);
-            } catch (e) {
-                console.warn('Gagal sync feed:', e);
-                setSyncStatus('Gagal ambil feed online — menampilkan data tersimpan di HP');
-                if (showFeedback) showToast('Gagal mengambil data dari link feed');
-            }
-        }
-
         function statusBadgeClass(status) {
             const map = {
                 'Lunas': 'bg-emerald-100 text-emerald-800',
@@ -308,8 +546,26 @@
             return map[status] || 'bg-slate-100 text-slate-700';
         }
 
+        function getDayDensityClass(count, isSelected) {
+            const ring = isSelected ? 'ring-2 ring-slate-900 ring-offset-1 font-extrabold' : 'border';
+            if (count === 0) return `bg-white border-slate-200 text-slate-700 hover:bg-slate-50 ${ring}`;
+            if (count === 1) return `bg-emerald-200 border-emerald-400 text-emerald-950 hover:bg-emerald-300 ${ring}`;
+            if (count === 2) return `bg-amber-200 border-amber-400 text-amber-950 hover:bg-amber-300 ${ring}`;
+            if (count === 3) return `bg-sky-200 border-sky-400 text-sky-950 hover:bg-sky-300 ${ring}`;
+            if (count === 4) return `bg-pink-200 border-pink-400 text-pink-950 hover:bg-pink-300 ${ring}`;
+            if (count === 5) return `bg-rose-300 border-rose-500 text-rose-950 hover:bg-rose-400 ${ring}`;
+            if (count === 6) return `bg-yellow-400 border-amber-600 text-slate-950 hover:bg-yellow-300 font-extrabold ${ring}`;
+            return `bg-purple-300 border-purple-500 text-purple-950 hover:bg-purple-400 font-extrabold ${ring}`;
+        }
+
         function changeYear(delta) {
             activeYear += delta;
+            const m = String(selectedMonth + 1).padStart(2, '0');
+            const prevDay = (selectedDateISO || '').split('-')[2] || '01';
+            const maxDay = new Date(activeYear, selectedMonth + 1, 0).getDate();
+            const safeDay = String(Math.min(Number(prevDay), maxDay)).padStart(2, '0');
+            selectedDateISO = `${activeYear}-${m}-${safeDay}`;
+
             document.getElementById('active-year-label').textContent = activeYear;
             document.getElementById('list-year-label').textContent = activeYear;
             renderCalendar();
@@ -318,12 +574,28 @@
 
         function selectMonth(monthIndex) {
             selectedMonth = monthIndex;
+            showAllMonthJobs = false;
+            const m = String(monthIndex + 1).padStart(2, '0');
+            selectedDateISO = `${activeYear}-${m}-01`;
             renderCalendar();
             renderJobs();
-            const summary = document.getElementById('selected-month-summary');
-            if (summary && window.innerWidth < 640) {
-                summary.scrollIntoView({ behavior: 'smooth', block: 'start' });
-            }
+        }
+
+        function selectDate(isoDate) {
+            selectedDateISO = isoDate;
+            showAllMonthJobs = false;
+            const [y, m] = isoDate.split('-').map(Number);
+            if (y) activeYear = y;
+            if (m) selectedMonth = m - 1;
+            document.getElementById('active-year-label').textContent = activeYear;
+            document.getElementById('list-year-label').textContent = activeYear;
+            renderMonthDaysGrid();
+            renderJobs();
+        }
+
+        function toggleShowAllMonthJobs() {
+            showAllMonthJobs = !showAllMonthJobs;
+            renderJobs();
         }
 
         function setViewMode(mode) {
@@ -350,21 +622,41 @@
             renderJobs();
         }
 
+        function escapeHtml(str) {
+            return String(str || '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
         function createJobCard(job) {
             const card = document.createElement('div');
             card.className = 'rounded-xl border border-slate-200 bg-slate-50/70 p-3 flex flex-col gap-2';
+            const shareLocUrl = buildShareLocUrl(job.shareLoc, job.location);
             card.innerHTML = `
                 <div class="flex items-start justify-between gap-2">
                     <div class="min-w-0">
-                        <p class="text-[11px] font-bold text-amber-700">${formatDateIndo(job.date)} • ${job.time || '-'}</p>
-                        <h3 class="text-sm font-extrabold text-slate-900 truncate">${escapeHtml(job.client)}</h3>
+                        <p class="text-[11px] font-bold text-amber-700">${formatDateIndo(job.date)} • ${escapeHtml(formatTimeRange(job))}</p>
+                        <h3 class="text-sm font-extrabold text-slate-900 truncate">${escapeHtml(job.vendor)}</h3>
                     </div>
                     <span class="px-2 py-0.5 rounded-full text-[11px] font-bold shrink-0 ${statusBadgeClass(job.status)}">${escapeHtml(job.status)}</span>
                 </div>
                 <div class="text-xs text-slate-600 space-y-0.5">
-                    ${job.pkg ? `<p><span class="font-semibold text-slate-700">Paket:</span> ${escapeHtml(job.pkg)}</p>` : ''}
-                    ${job.location ? `<p><span class="font-semibold text-slate-700">Lokasi:</span> ${escapeHtml(job.location)}</p>` : ''}
-                    ${job.team ? `<p><span class="font-semibold text-slate-700">Tim:</span> ${escapeHtml(job.team)}</p>` : ''}
+                    <p><span class="font-semibold text-slate-700">Vendor / Klien:</span> ${escapeHtml(job.vendor)}</p>
+                    ${job.akadTime ? `<p><span class="font-semibold text-slate-700">Jam Akad / Acara:</span> ${escapeHtml(job.akadTime)}</p>` : ''}
+                    ${job.cppArrivalTime ? `<p><span class="font-semibold text-slate-700">Jam Kedatangan CPP & Keluarga:</span> ${escapeHtml(job.cppArrivalTime)}</p>` : ''}
+                    ${job.client ? `<p><span class="font-semibold text-slate-700">Nama Klien:</span> ${escapeHtml(job.client)}</p>` : ''}
+                    ${job.category ? `<p><span class="font-semibold text-slate-700">Kategori:</span> ${escapeHtml(job.category)}</p>` : ''}
+                    ${job.pkg ? `<p><span class="font-semibold text-slate-700">Nama Paket yang Dipilih Klien / Vendor:</span> ${escapeHtml(job.pkg)}</p>` : ''}
+                    ${job.mc ? `<p><span class="font-semibold text-slate-700">Pemandu Acara:</span> ${escapeHtml(job.mc)}</p>` : ''}
+                    ${job.entertainment ? `<p><span class="font-semibold text-slate-700">Hiburan / Adat:</span> ${escapeHtml(job.entertainment)}</p>` : ''}
+                    ${formatVideographySummary(job) ? `<p><span class="font-semibold text-slate-700">Videography:</span> ${escapeHtml(formatVideographySummary(job))}</p>` : ''}
+                    ${formatAddressSummary(job) ? `<p><span class="font-semibold text-slate-700">Alamat:</span> ${escapeHtml(formatAddressSummary(job))}</p>` : ''}
+                    ${shareLocUrl ? `<p class="pt-0.5"><a href="${escapeHtml(shareLocUrl)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-[11px] transition">Buka Share Lok</a></p>` : ''}
+                    ${job.team ? `<p><span class="font-semibold text-slate-700">Fotografer:</span> ${escapeHtml(job.team)}</p>` : ''}
+                    ${job.freelancePhotographer ? `<p><span class="font-semibold text-slate-700">Freelance Fotografer:</span> ${escapeHtml(job.freelancePhotographer)}</p>` : ''}
                     ${job.notes ? `<p class="text-slate-500 italic">${escapeHtml(job.notes)}</p>` : ''}
                 </div>
                 <div class="flex items-center justify-end gap-2 pt-1 border-t border-slate-200/70">
@@ -375,13 +667,38 @@
             return card;
         }
 
-        function escapeHtml(str) {
-            return String(str || '')
-                .replace(/&/g, '&amp;')
-                .replace(/</g, '&lt;')
-                .replace(/>/g, '&gt;')
-                .replace(/"/g, '&quot;')
-                .replace(/'/g, '&#39;');
+        function renderMonthDaysGrid() {
+            const grid = document.getElementById('month-days-grid');
+            if (!grid) return;
+            grid.innerHTML = '';
+
+            const firstDay = new Date(activeYear, selectedMonth, 1);
+            const startOffset = (firstDay.getDay() + 6) % 7; // Senin = 0
+            const daysInMonth = new Date(activeYear, selectedMonth + 1, 0).getDate();
+            const todayISO = getTodayISO();
+
+            for (let i = 0; i < startOffset; i++) {
+                const empty = document.createElement('div');
+                empty.className = 'h-12 sm:h-14 rounded-xl bg-slate-50/60';
+                grid.appendChild(empty);
+            }
+
+            for (let day = 1; day <= daysInMonth; day++) {
+                const iso = `${activeYear}-${String(selectedMonth + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+                const count = jobs.filter(j => j.date === iso).length;
+                const isSelected = iso === selectedDateISO;
+                const isToday = iso === todayISO;
+
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.onclick = () => selectDate(iso);
+                btn.className = `h-12 sm:h-14 rounded-xl p-1 flex flex-col items-center justify-between transition ${getDayDensityClass(count, isSelected)}`;
+                btn.innerHTML = `
+                    <span class="text-xs sm:text-sm leading-none ${isToday ? 'underline decoration-2 underline-offset-2' : ''}">${day}</span>
+                    <span class="text-[10px] leading-none px-1.5 py-0.5 rounded-full ${count > 0 ? 'bg-black/10' : 'text-slate-400'}">${count > 0 ? `${count} job` : '-'}</span>
+                `;
+                grid.appendChild(btn);
+            }
         }
 
         function renderCalendar() {
@@ -414,27 +731,44 @@
                 `;
                 container.appendChild(btn);
             });
+
+            renderMonthDaysGrid();
         }
 
         function renderJobs() {
             const monthTitle = document.getElementById('selected-month-title');
             const monthCount = document.getElementById('selected-month-count');
+            const dateHeading = document.getElementById('selected-date-heading');
+            const toggleBtn = document.getElementById('btn-show-month-all');
             const monthListEl = document.getElementById('selected-month-jobs');
 
             const prefix = `${activeYear}-${String(selectedMonth + 1).padStart(2, '0')}-`;
             const monthJobs = jobs
                 .filter(j => j.date.startsWith(prefix))
-                .sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time));
+                .sort((a, b) => (`${a.date} ${a.startTime || a.akadTime || '99:99'}`).localeCompare(`${b.date} ${b.startTime || b.akadTime || '99:99'}`));
 
             if (monthTitle) monthTitle.textContent = `${MONTHS_ID[selectedMonth]} ${activeYear}`;
             if (monthCount) monthCount.textContent = `${monthJobs.length} Job`;
 
+            const targetJobs = showAllMonthJobs
+                ? monthJobs
+                : monthJobs.filter(j => j.date === selectedDateISO);
+
+            if (dateHeading) {
+                dateHeading.textContent = showAllMonthJobs
+                    ? `Semua Job Bulan ${MONTHS_ID[selectedMonth]} ${activeYear} (${monthJobs.length})`
+                    : `Jadwal Tanggal ${formatDateIndo(selectedDateISO)} (${targetJobs.length})`;
+            }
+            if (toggleBtn) {
+                toggleBtn.textContent = showAllMonthJobs ? 'Kembali ke tanggal terpilih' : 'Lihat semua job bulan ini';
+            }
+
             if (monthListEl) {
                 monthListEl.innerHTML = '';
-                if (monthJobs.length === 0) {
-                    monthListEl.innerHTML = `<p class="text-xs text-slate-500 bg-slate-50 rounded-xl p-3 text-center">Belum ada jadwal job di bulan ${MONTHS_ID[selectedMonth]} ${activeYear}.</p>`;
+                if (targetJobs.length === 0) {
+                    monthListEl.innerHTML = `<p class="text-xs text-slate-500 bg-slate-50 rounded-xl p-3 text-center">Belum ada jadwal job pada ${showAllMonthJobs ? `bulan ${MONTHS_ID[selectedMonth]} ${activeYear}` : `tanggal ${formatDateIndo(selectedDateISO)}`}. Klik <strong>Job di Tanggal Ini</strong> untuk menambah.</p>`;
                 } else {
-                    monthJobs.forEach(job => monthListEl.appendChild(createJobCard(job)));
+                    targetJobs.forEach(job => monthListEl.appendChild(createJobCard(job)));
                 }
             }
 
@@ -443,8 +777,8 @@
                 const q = (document.getElementById('search-job-input')?.value || '').trim().toLowerCase();
                 const yearJobs = jobs
                     .filter(j => j.date.startsWith(`${activeYear}-`))
-                    .filter(j => !q || `${j.client} ${j.location} ${j.team} ${j.pkg} ${j.notes}`.toLowerCase().includes(q))
-                    .sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time));
+                    .filter(j => !q || `${j.vendor} ${j.akadTime} ${j.cppArrivalTime} ${j.client} ${j.category} ${j.pkg} ${j.mc} ${j.entertainment} ${formatVideographySummary(j)} ${formatAddressSummary(j)} ${j.shareLoc} ${j.team} ${j.freelancePhotographer} ${j.notes}`.toLowerCase().includes(q))
+                    .sort((a, b) => (`${a.date} ${a.startTime || a.akadTime || '99:99'}`).localeCompare(`${b.date} ${b.startTime || b.akadTime || '99:99'}`));
 
                 allContainer.innerHTML = '';
                 if (yearJobs.length === 0) {
@@ -455,17 +789,213 @@
             }
         }
 
-        function openJobModal(jobId = '') {
+        function toggleCustomMcInput() {
+            const selectEl = document.getElementById('job-mc');
+            const customEl = document.getElementById('job-mc-custom');
+            if (!selectEl || !customEl) return;
+            const isCustom = selectEl.value === '__custom__';
+            customEl.classList.toggle('hidden', !isCustom);
+            if (isCustom) customEl.focus();
+        }
+
+        function getMcFormValue() {
+            const selectEl = document.getElementById('job-mc');
+            const customEl = document.getElementById('job-mc-custom');
+            if (!selectEl) return '';
+            if (selectEl.value === '__custom__') return (customEl?.value || '').trim();
+            return selectEl.value.trim();
+        }
+
+        function setMcFormValue(value) {
+            const selectEl = document.getElementById('job-mc');
+            const customEl = document.getElementById('job-mc-custom');
+            if (!selectEl || !customEl) return;
+            const clean = (value || '').trim();
+            const matchedOption = Array.from(selectEl.options).find(opt => opt.value === clean && opt.value !== '__custom__');
+            if (matchedOption) {
+                selectEl.value = clean;
+                customEl.value = '';
+                customEl.classList.add('hidden');
+            } else if (clean) {
+                selectEl.value = '__custom__';
+                customEl.value = clean;
+                customEl.classList.remove('hidden');
+            } else {
+                selectEl.value = '';
+                customEl.value = '';
+                customEl.classList.add('hidden');
+            }
+        }
+
+        const ENTERTAINMENT_OPTIONS = [
+            'Lengser',
+            'Organ Tunggal',
+            'Marawis / Hadroh',
+            'Seni Topeng',
+            'Odong-odong'
+        ];
+
+        function toggleCustomEntertainmentInput() {
+            const otherCheckbox = document.getElementById('job-entertainment-other-checkbox');
+            const otherInput = document.getElementById('job-entertainment-other');
+            if (!otherCheckbox || !otherInput) return;
+            otherInput.classList.toggle('hidden', !otherCheckbox.checked);
+            if (otherCheckbox.checked) otherInput.focus();
+        }
+
+        function setEntertainmentFormValue(value) {
+            const checkboxes = Array.from(document.querySelectorAll('input[name="job-entertainment"]'));
+            const otherCheckbox = document.getElementById('job-entertainment-other-checkbox');
+            const otherInput = document.getElementById('job-entertainment-other');
+
+            const parts = String(value || '')
+                .split(',')
+                .map(s => s.trim())
+                .filter(Boolean);
+
+            const customParts = [];
+            let hasLainnyaFlag = false;
+
+            parts.forEach(part => {
+                if (ENTERTAINMENT_OPTIONS.includes(part)) {
+                    const cb = checkboxes.find(el => el.value === part);
+                    if (cb) cb.checked = true;
+                } else if (part.toLowerCase() === 'lainnya') {
+                    hasLainnyaFlag = true;
+                } else {
+                    customParts.push(part);
+                }
+            });
+
+            checkboxes.forEach(cb => {
+                if (cb.value !== 'Lainnya' && !parts.includes(cb.value)) cb.checked = false;
+            });
+
+            if (otherCheckbox && otherInput) {
+                if (customParts.length > 0 || hasLainnyaFlag) {
+                    otherCheckbox.checked = true;
+                    otherInput.value = customParts.join(', ');
+                    otherInput.classList.remove('hidden');
+                } else {
+                    otherCheckbox.checked = false;
+                    otherInput.value = '';
+                    otherInput.classList.add('hidden');
+                }
+            }
+        }
+
+        function getEntertainmentFormValue() {
+            const checkboxes = Array.from(document.querySelectorAll('input[name="job-entertainment"]'));
+            const otherInput = document.getElementById('job-entertainment-other');
+            const selected = [];
+
+            checkboxes.forEach(cb => {
+                if (!cb.checked) return;
+                if (cb.value === 'Lainnya') {
+                    const customText = (otherInput?.value || '').trim();
+                    if (customText) {
+                        selected.push(customText);
+                    } else {
+                        selected.push('Lainnya');
+                    }
+                } else {
+                    selected.push(cb.value);
+                }
+            });
+
+            return selected.join(', ');
+        }
+
+        function toggleVideographyVendorInputs() {
+            const pairs = [
+                ['job-video-shooting-cb', 'job-video-shooting-vendor'],
+                ['job-cinematic-cb', 'job-cinematic-vendor'],
+                ['job-wcc-cb', 'job-wcc-vendor'],
+                ['job-live-streaming-cb', 'job-live-streaming-vendor']
+            ];
+            pairs.forEach(([cbId, inputId]) => {
+                const cb = document.getElementById(cbId);
+                const input = document.getElementById(inputId);
+                if (!cb || !input) return;
+                input.classList.toggle('hidden', !cb.checked);
+                if (cb.checked && document.activeElement === cb) input.focus();
+            });
+        }
+
+        function setVideographyFormValue(videoObj, legacyText = '') {
+            const v = videoObj && typeof videoObj === 'object' ? videoObj : {};
+            const vsCb = document.getElementById('job-video-shooting-cb');
+            const vsVendor = document.getElementById('job-video-shooting-vendor');
+            const cinCb = document.getElementById('job-cinematic-cb');
+            const cinVendor = document.getElementById('job-cinematic-vendor');
+            const wccCb = document.getElementById('job-wcc-cb');
+            const wccVendor = document.getElementById('job-wcc-vendor');
+            const liveCb = document.getElementById('job-live-streaming-cb');
+            const liveVendor = document.getElementById('job-live-streaming-vendor');
+
+            const hasVs = typeof v.videoShooting === 'boolean' ? v.videoShooting : /video shooting/i.test(legacyText);
+            const hasCin = typeof v.cinematic === 'boolean' ? v.cinematic : /cinematic/i.test(legacyText);
+            const hasWcc = typeof v.wcc === 'boolean' ? v.wcc : /wcc/i.test(legacyText);
+            const hasLive = typeof v.liveStreaming === 'boolean' ? v.liveStreaming : /live\s*streaming/i.test(legacyText);
+
+            if (vsCb) vsCb.checked = hasVs;
+            if (vsVendor) vsVendor.value = v.videoShootingVendor || '';
+            if (cinCb) cinCb.checked = hasCin;
+            if (cinVendor) cinVendor.value = v.cinematicVendor || '';
+            if (wccCb) wccCb.checked = hasWcc;
+            if (wccVendor) wccVendor.value = v.wccVendor || '';
+            if (liveCb) liveCb.checked = hasLive;
+            if (liveVendor) liveVendor.value = v.liveStreamingVendor || '';
+
+            toggleVideographyVendorInputs();
+        }
+
+        function getVideographyFormValue() {
+            const videoShooting = Boolean(document.getElementById('job-video-shooting-cb')?.checked);
+            const videoShootingVendor = (document.getElementById('job-video-shooting-vendor')?.value || '').trim();
+            const cinematic = Boolean(document.getElementById('job-cinematic-cb')?.checked);
+            const cinematicVendor = (document.getElementById('job-cinematic-vendor')?.value || '').trim();
+            const wcc = Boolean(document.getElementById('job-wcc-cb')?.checked);
+            const wccVendor = (document.getElementById('job-wcc-vendor')?.value || '').trim();
+            const liveStreaming = Boolean(document.getElementById('job-live-streaming-cb')?.checked);
+            const liveStreamingVendor = (document.getElementById('job-live-streaming-vendor')?.value || '').trim();
+
+            return {
+                videoShooting,
+                videoShootingVendor: videoShooting ? videoShootingVendor : '',
+                cinematic,
+                cinematicVendor: cinematic ? cinematicVendor : '',
+                wcc,
+                wccVendor: wcc ? wccVendor : '',
+                liveStreaming,
+                liveStreamingVendor: liveStreaming ? liveStreamingVendor : ''
+            };
+        }
+
+        function openJobModal(jobId = '', presetDate = '') {
             const modal = document.getElementById('job-modal');
             const title = document.getElementById('modal-title');
             const idInput = document.getElementById('job-id');
             const dateInput = document.getElementById('job-date');
-            const timeInput = document.getElementById('job-time');
+            const startTimeInput = document.getElementById('job-start-time');
+            const endTimeInput = document.getElementById('job-end-time');
+            const akadTimeInput = document.getElementById('job-akad-time');
+            const cppTimeInput = document.getElementById('job-cpp-time');
+            const vendorInput = document.getElementById('job-vendor');
             const clientInput = document.getElementById('job-client');
+            const categoryInput = document.getElementById('job-category');
             const pkgInput = document.getElementById('job-package');
+            const mcInput = document.getElementById('job-mc');
             const statusInput = document.getElementById('job-status');
-            const locInput = document.getElementById('job-location');
+            const dusunInput = document.getElementById('job-address-dusun');
+            const rtRwInput = document.getElementById('job-address-rtrw');
+            const desaInput = document.getElementById('job-address-desa');
+            const kecInput = document.getElementById('job-address-kec');
+            const kabInput = document.getElementById('job-address-kab');
+            const provinsiInput = document.getElementById('job-address-provinsi');
+            const shareLocInput = document.getElementById('job-share-loc');
             const teamInput = document.getElementById('job-team');
+            const freelancePhotographerInput = document.getElementById('job-freelance-photographer');
             const notesInput = document.getElementById('job-notes');
 
             if (jobId) {
@@ -474,24 +1004,64 @@
                 title.textContent = 'Edit Job';
                 idInput.value = job.id;
                 dateInput.value = job.date;
-                timeInput.value = job.time || '08:00';
-                clientInput.value = job.client;
+                startTimeInput.value = job.startTime || '';
+                endTimeInput.value = job.endTime || '';
+                akadTimeInput.value = job.akadTime || '';
+                cppTimeInput.value = job.cppArrivalTime || '';
+                vendorInput.value = job.vendor || '';
+                clientInput.value = job.client || '';
+                categoryInput.value = job.category || '';
                 pkgInput.value = job.pkg || '';
+                const mcVal = (job.mc || '').trim();
+                if (mcVal === 'Ada' || mcVal === 'Tidak Ada') {
+                    mcInput.value = mcVal;
+                } else if (mcVal) {
+                    mcInput.value = 'Ada';
+                } else {
+                    mcInput.value = '';
+                }
+                setEntertainmentFormValue(job.entertainment || '');
+                setVideographyFormValue(job.videography, job.videoWcc);
                 statusInput.value = job.status || 'Booking';
-                locInput.value = job.location || '';
-                teamInput.value = job.team || '';
+                const addr = job.address || {};
+                dusunInput.value = addr.dusun || job.location || '';
+                rtRwInput.value = addr.rtRw || '';
+                desaInput.value = addr.desa || '';
+                kecInput.value = addr.kec || '';
+                kabInput.value = addr.kab || '';
+                provinsiInput.value = addr.provinsi || '';
+                shareLocInput.value = job.shareLoc || '';
+                const teamVal = (job.team || '').trim();
+                const hasTeamOption = Array.from(teamInput.options).some(opt => opt.value === teamVal);
+                teamInput.value = hasTeamOption ? teamVal : '';
+                freelancePhotographerInput.value = job.freelancePhotographer || '';
                 notesInput.value = job.notes || '';
             } else {
                 title.textContent = 'Tambah Job Baru';
                 idInput.value = '';
                 const m = String(selectedMonth + 1).padStart(2, '0');
-                dateInput.value = `${activeYear}-${m}-01`;
-                timeInput.value = '08:00';
+                dateInput.value = presetDate || selectedDateISO || `${activeYear}-${m}-01`;
+                startTimeInput.value = '';
+                endTimeInput.value = '';
+                akadTimeInput.value = '';
+                cppTimeInput.value = '';
+                vendorInput.value = '';
                 clientInput.value = '';
+                categoryInput.value = '';
                 pkgInput.value = '';
+                mcInput.value = '';
+                setEntertainmentFormValue('');
+                setVideographyFormValue(null, '');
                 statusInput.value = 'Booking';
-                locInput.value = '';
+                dusunInput.value = '';
+                rtRwInput.value = '';
+                desaInput.value = '';
+                kecInput.value = '';
+                kabInput.value = '';
+                provinsiInput.value = '';
+                shareLocInput.value = '';
                 teamInput.value = '';
+                freelancePhotographerInput.value = '';
                 notesInput.value = '';
             }
 
@@ -508,38 +1078,57 @@
         function handleSaveJob(event) {
             event.preventDefault();
             const id = document.getElementById('job-id').value.trim();
+            const videography = getVideographyFormValue();
+            const address = {
+                dusun: document.getElementById('job-address-dusun').value.trim(),
+                rtRw: document.getElementById('job-address-rtrw').value.trim(),
+                desa: document.getElementById('job-address-desa').value.trim(),
+                kec: document.getElementById('job-address-kec').value.trim(),
+                kab: document.getElementById('job-address-kab').value.trim(),
+                provinsi: document.getElementById('job-address-provinsi').value.trim()
+            };
             const payload = normalizeJob({
                 id: id || undefined,
                 date: document.getElementById('job-date').value,
-                time: document.getElementById('job-time').value,
+                startTime: document.getElementById('job-start-time').value,
+                endTime: document.getElementById('job-end-time').value,
+                akadTime: document.getElementById('job-akad-time').value,
+                cppArrivalTime: document.getElementById('job-cpp-time').value,
+                vendor: document.getElementById('job-vendor').value.trim(),
                 client: document.getElementById('job-client').value.trim(),
+                category: document.getElementById('job-category').value.trim(),
                 pkg: document.getElementById('job-package').value.trim(),
+                mc: document.getElementById('job-mc').value.trim(),
+                entertainment: getEntertainmentFormValue(),
+                videography,
                 status: document.getElementById('job-status').value,
-                location: document.getElementById('job-location').value.trim(),
+                address,
+                shareLoc: document.getElementById('job-share-loc').value.trim(),
                 team: document.getElementById('job-team').value.trim(),
+                freelancePhotographer: document.getElementById('job-freelance-photographer').value.trim(),
                 notes: document.getElementById('job-notes').value.trim()
             });
 
             if (id) {
-                jobs = jobs.map(j => (j.id === id ? payload : j));
-                showToast('Jadwal berhasil diperbarui');
+                const idx = jobs.findIndex(j => j.id === id);
+                if (idx !== -1) jobs[idx] = payload;
+                showToast('Job berhasil diperbarui');
             } else {
                 jobs.push(payload);
-                showToast('Jadwal baru ditambahkan');
+                showToast('Job baru berhasil ditambahkan');
             }
 
-            const [y, m] = payload.date.split('-');
-            if (y && m) {
-                activeYear = Number(y);
-                selectedMonth = Number(m) - 1;
-                document.getElementById('active-year-label').textContent = activeYear;
-                document.getElementById('list-year-label').textContent = activeYear;
-            }
+            selectedDateISO = payload.date;
+            const [y, m] = payload.date.split('-').map(Number);
+            if (y) activeYear = y;
+            if (m) selectedMonth = m - 1;
+            document.getElementById('active-year-label').textContent = activeYear;
+            document.getElementById('list-year-label').textContent = activeYear;
 
             saveJobs();
+            closeJobModal();
             renderCalendar();
             renderJobs();
-            closeJobModal();
         }
 
         function deleteJob(jobId) {
@@ -547,18 +1136,24 @@
             saveJobs();
             renderCalendar();
             renderJobs();
-            showToast('Jadwal dihapus');
+            showToast('Job dihapus');
         }
 
         function exportJobsJson() {
-            const blob = new Blob([JSON.stringify({ jobs }, null, 2)], { type: 'application/json' });
-            const url = URL.createObjectURL(blob);
-            const a = document.createElement('a');
-            a.href = url;
-            a.download = `jadwal-aghna-${activeYear}.json`;
-            a.click();
-            URL.revokeObjectURL(url);
-            showToast('File JSON jadwal berhasil diunduh');
+            try {
+                const blob = new Blob([JSON.stringify(jobs, null, 2)], { type: 'application/json' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `jadwal-aghna-${activeYear}.json`;
+                document.body.appendChild(a);
+                a.click();
+                a.remove();
+                URL.revokeObjectURL(url);
+                showToast('File JSON berhasil diunduh');
+            } catch (e) {
+                showToast('Gagal export JSON');
+            }
         }
 
         function importJobsJson(event) {
@@ -567,37 +1162,33 @@
             const reader = new FileReader();
             reader.onload = () => {
                 try {
-                    const parsed = JSON.parse(String(reader.result || '{}'));
-                    const rawList = Array.isArray(parsed) ? parsed : (Array.isArray(parsed.jobs) ? parsed.jobs : null);
-                    if (!rawList) throw new Error('Format tidak sesuai');
-                    jobs = rawList.map(normalizeJob);
+                    const parsed = JSON.parse(String(reader.result || '[]'));
+                    const list = Array.isArray(parsed) ? parsed : (Array.isArray(parsed.jobs) ? parsed.jobs : null);
+                    if (!list) throw new Error('Format JSON tidak sesuai');
+                    jobs = list.map(normalizeJob);
                     saveJobs();
                     renderCalendar();
                     renderJobs();
-                    showToast(`Berhasil import ${jobs.length} jadwal`);
-                } catch (e) {
-                    console.warn('Gagal import JSON:', e);
+                    showToast(`Import berhasil (${jobs.length} job)`);
+                } catch (err) {
                     showToast('File JSON tidak valid');
-                } finally {
-                    event.target.value = '';
                 }
             };
             reader.readAsText(file);
+            event.target.value = '';
         }
 
-        document.addEventListener('DOMContentLoaded', () => {
+        window.addEventListener('DOMContentLoaded', () => {
             loadJobs();
-            const todayLabel = document.getElementById('today-date-label');
-            if (todayLabel) {
-                todayLabel.textContent = `Hari ini: ${formatDateIndo(getTodayISO())}`;
-            }
+            const today = new Date();
+            document.getElementById('today-date-label').textContent = `Hari ini: ${formatDateIndo(getTodayISO())}`;
             document.getElementById('active-year-label').textContent = activeYear;
             document.getElementById('list-year-label').textContent = activeYear;
-            setViewMode('calendar');
+            selectedMonth = today.getMonth();
+            selectedDateISO = getTodayISO();
             renderCalendar();
             renderJobs();
-            syncRemoteJobs(false);
-            if (typeof lucide !== 'undefined') lucide.createIcons();
+            if (window.lucide) lucide.createIcons();
         });
     </script>
 </body>
