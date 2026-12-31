@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jadwal Job Aghna Photography</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Font Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 min-h-screen flex flex-col">
+    <!-- Header Utama -->
+    <header class="sticky top-0 z-30 bg-slate-900 text-white shadow-md">
+        <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3 min-w-0">
+                <!-- Logo Aghna Photography: otomatis pakai logo.png jika sudah di-upload ke GitHub, fallback ke inisial AP -->
+                <div class="w-10 h-10 rounded-xl bg-amber-400 text-slate-900 flex items-center justify-center font-extrabold text-lg shrink-0 shadow overflow-hidden">
+                    <img src="logo.png" alt="Logo Aghna Photography" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');">
+                    <span class="hidden">AP</span>
+                </div>
+                <div class="min-w-0">
+                    <h1 class="text-sm sm:text-base font-bold tracking-tight truncate">Aghna Photography</h1>
+                    <p id="today-date-label" class="text-[11px] sm:text-xs text-slate-300 truncate">Jadwal Job 1 Tahun</p>
+                </div>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+                <button type="button" onclick="openJobModal()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-900 font-bold text-xs sm:text-sm transition shadow">
+                    <i data-lucide="plus" class="w-4 h-4"></i>
+                    <span>Tambah Job</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Konten Utama -->
+    <main class="flex-1 max-w-5xl w-full mx-auto px-4 py-4 space-y-4">
+        <!-- Navigasi Tahun & Mode Tampilan -->
+        <section class="bg-white rounded-2xl border border-slate-200 p-3 sm:p-4 shadow-sm flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-2">
+                <button type="button" onclick="changeYear(-1)" class="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 transition" aria-label="Tahun sebelumnya">
+                    <i data-lucide="chevron-left" class="w-4 h-4"></i>
+                </button>
+                <span id="active-year-label" class="text-base sm:text-lg font-extrabold text-slate-900 min-w-[64px] text-center">2027</span>
+                <button type="button" onclick="changeYear(1)" class="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 transition" aria-label="Tahun berikutnya">
+                    <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                </button>
+            </div>
+            <div class="flex items-center gap-1.5 bg-slate-100 p-1 rounded-xl">
+                <button id="btn-view-calendar" type="button" onclick="setViewMode('calendar')" class="px-3 py-1.5 rounded-lg text-xs font-bold transition bg-white text-slate-900 shadow-sm">
+                    Kalender 1 Tahun
+                </button>
+                <button id="btn-view-list" type="button" onclick="setViewMode('list')" class="px-3 py-1.5 rounded-lg text-xs font-bold transition text-slate-600 hover:text-slate-900">
+                    Semua Daftar
+                </button>
+            </div>
+        </section>
+
+        <!-- Ringkasan Bulan Dipilih (Nyaman di HP) -->
+        <section id="selected-month-summary" class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm space-y-3">
+            <div class="flex items-center justify-between gap-2">
+                <div>
+                    <p class="text-[11px] font-semibold uppercase tracking-wider text-amber-600">Ringkasan Bulan Dipilih</p>
+                    <h2 id="selected-month-title" class="text-base sm:text-lg font-extrabold text-slate-900">Januari 2027</h2>
+                </div>
+                <span id="selected-month-count" class="px-2.5 py-1 rounded-full bg-slate-900 text-amber-300 text-xs font-bold">0 Job</span>
+            </div>
+            <div id="selected-month-jobs" class="space-y-2">
+                <!-- Daftar job bulan terpilih dirender lewat JS -->
+            </div>
+        </section>
+
+        <!-- Grid 12 Bulan (Kalender Tahunan) -->
+        <section id="calendar-year-view" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
+            <!-- Kartu 12 bulan dirender lewat JS -->
+        </section>
+
+        <!-- Tampilan Daftar Semua Job 1 Tahun -->
+        <section id="all-jobs-list-view" class="hidden space-y-3">
+            <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm space-y-3">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <h2 class="text-base font-extrabold text-slate-900">Semua Job Tahun <span id="list-year-label">2027</span></h2>
+                    <input id="search-job-input" type="text" oninput="renderJobs()" placeholder="Cari klien / lokasi / tim..." class="w-full sm:w-64 px-3 py-2 rounded-xl border border-slate-200 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-amber-400">
+                </div>
+                <div id="all-jobs-container" class="space-y-2">
+                    <!-- Semua job dirender lewat JS -->
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer Sinkronisasi & Backup -->
+    <footer class="mt-8 border-t border-slate-200 bg-white py-5 text-center space-y-3">
+        <div class="flex flex-wrap items-center justify-center gap-2 px-4">
+            <button type="button" onclick="syncRemoteJobs(true)" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-900 text-amber-300 hover:bg-slate-800 font-semibold text-xs transition">
+                <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+                <span>Sync Link Otomatis</span>
+            </button>
+            <button type="button" onclick="exportJobsJson()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 font-semibold text-xs transition">
+                <i data-lucide="download" class="w-3.5 h-3.5"></i>
+                <span>Export JSON</span>
+            </button>
+            <label for="import-json-input" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 font-semibold text-xs cursor-pointer transition">
+                <i data-lucide="upload" class="w-3.5 h-3.5"></i>
+                <span>Import JSON</span>
+            </label>
+            <input id="import-json-input" type="file" accept="application/json,.json" class="hidden" onchange="importJobsJson(event)">
+        </div>
+        <p id="sync-status-label" class="text-[11px] text-slate-500 px-4">Mode lokal aktif (atur REMOTE_FEED_URL atau ?feed=URL_JSON di link WA)</p>
+        <p class="text-[11px] text-slate-400">Aghna Photography • Jadwal Job Harian & Tahunan</p>
+    </footer>
+
+    <!-- Modal Tambah / Edit Job -->
+    <div id="job-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 p-4 backdrop-blur-sm">
+        <div class="bg-white rounded-2xl w-full max-w-md max-h-[90vh] overflow-y-auto shadow-2xl border border-slate-200">
+            <div class="sticky top-0 bg-white px-4 py-3 border-b border-slate-100 flex items-center justify-between">
+                <h3 id="modal-title" class="text-base font-extrabold text-slate-900">Tambah Job Baru</h3>
+                <button type="button" onclick="closeJobModal()" class="p-1.5 rounded-lg hover:bg-slate-100 text-slate-500">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+            <form id="job-form" onsubmit="handleSaveJob(event)" class="p-4 space-y-3">
+                <input type="hidden" id="job-id">
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Tanggal</label>
+                        <input id="job-date" type="date" required class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-amber-400">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Jam</label>
+                        <input id="job-time" type="time" value="08:00" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-amber-400">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">Nama Klien / Vendor</label>
+                    <input id="job-client" type="text" required placeholder="Contoh: Pernikahan Rina & Budi" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-amber-400">
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Kategori / Paket</label>
+                        <input id="job-package" type="text" placeholder="Wedding / Prewed / Akad" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-amber-400">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Status</label>
+                        <select id="job-status" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-amber-400 bg-white">
+                            <option value="Booking">Booking</option>
+                            <option value="DP">DP</option>
+                            <option value="Lunas">Lunas</option>
+                            <option value="Selesai">Selesai</option>
+                        </select>
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">Lokasi</label>
+                    <input id="job-location" type="text" placeholder="Gedung / Alamat lengkap" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-amber-400">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">Tim / Fotografer</label>
+                    <input id="job-team" type="text" placeholder="Contoh: Andi, Raka, Tim Video" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-amber-400">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">Catatan</label>
+                    <textarea id="job-notes" rows="2" placeholder="Detail tambahan (opsional)" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-amber-400"></textarea>
+                </div>
+                <div class="pt-2 flex items-center justify-end gap-2">
+                    <button type="button" onclick="closeJobModal()" class="px-4 py-2 rounded-xl border border-slate-200 text-slate-600 text-sm font-semibold hover:bg-slate-50">Batal</button>
+                    <button type="submit" class="px-4 py-2 rounded-xl bg-slate-900 text-amber-300 text-sm font-bold hover:bg-slate-800">Simpan Job</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Toast Notifikasi -->
+    <div id="toast" class="fixed bottom-4 left-1/2 -translate-x-1/2 z-50 hidden px-4 py-2.5 rounded-xl bg-slate-900 text-white text-xs sm:text-sm font-semibold shadow-xl"></div>
+
+    <script>
+        const STORAGE_KEY = 'aghna_photography_jobs_v2';
+        // Opsional: isi URL feed JSON/Google Apps Script (GET mengembalikan array jobs atau { jobs: [...] })
+        const REMOTE_FEED_URL = '';
+        const MONTHS_ID = [
+            'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni',
+            'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'
+        ];
+
+        let jobs = [];
+        let activeYear = new Date().getFullYear();
+        let selectedMonth = new Date().getMonth();
+        let viewMode = 'calendar';
+
+        function getTodayISO() {
+            const d = new Date();
+            const y = d.getFullYear();
+            const m = String(d.getMonth() + 1).padStart(2, '0');
+            const day = String(d.getDate()).padStart(2, '0');
+            return `${y}-${m}-${day}`;
+        }
+
+        function formatDateIndo(iso) {
+            if (!iso || !iso.includes('-')) return iso || '-';
+            const [y, m, d] = iso.split('-');
+            const monthName = MONTHS_ID[Number(m) - 1] || m;
+            return `${Number(d)} ${monthName} ${y}`;
+        }
+
+        function normalizeJob(raw) {
+            return {
+                id: raw.id || `job_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
+                date: raw.date || getTodayISO(),
+                time: raw.time || '08:00',
+                client: raw.client || raw.title || 'Tanpa Nama',
+                pkg: raw.pkg || raw.package || '',
+                status: raw.status || 'Booking',
+                location: raw.location || '',
+                team: raw.team || raw.photographer || '',
+                notes: raw.notes || ''
+            };
+        }
+
+        function loadJobs() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                const parsed = raw ? JSON.parse(raw) : [];
+                jobs = Array.isArray(parsed) ? parsed.map(normalizeJob) : [];
+            } catch (e) {
+                console.warn('Gagal memuat jadwal:', e);
+                jobs = [];
+            }
+        }
+
+        function saveJobs() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(jobs));
+            } catch (e) {
+                console.warn('Gagal menyimpan jadwal:', e);
+                showToast('Gagal menyimpan data ke perangkat');
+            }
+        }
+
+        function showToast(message) {
+            const el = document.getElementById('toast');
+            if (!el) return;
+            el.textContent = message;
+            el.classList.remove('hidden');
+            clearTimeout(window.__toastTimer);
+            window.__toastTimer = setTimeout(() => el.classList.add('hidden'), 2600);
+        }
+
+        function setSyncStatus(text) {
+            const el = document.getElementById('sync-status-label');
+            if (el) el.textContent = text;
+        }
+
+        function getEffectiveFeedUrl() {
+            const params = new URLSearchParams(window.location.search);
+            const fromQuery = (params.get('feed') || '').trim();
+            if (fromQuery && /^https?:\/\//i.test(fromQuery)) return fromQuery;
+            return (REMOTE_FEED_URL || '').trim();
+        }
+
+        async function syncRemoteJobs(showFeedback = false) {
+            const feedUrl = getEffectiveFeedUrl();
+            if (!feedUrl) {
+                setSyncStatus('Mode lokal aktif (bisa pakai ?feed=URL_JSON di link WA)');
+                if (showFeedback) showToast('Belum ada URL feed. Tambahkan ?feed=... di link WA');
+                return;
+            }
+
+            try {
+                setSyncStatus('Menyinkronkan jadwal dari link...');
+                const sep = feedUrl.includes('?') ? '&' : '?';
+                const res = await fetch(`${feedUrl}${sep}_t=${Date.now()}`, { cache: 'no-store' });
+                if (!res.ok) throw new Error(`HTTP ${res.status}`);
+
+                const parsed = await res.json();
+                const rawList = Array.isArray(parsed) ? parsed : (Array.isArray(parsed.jobs) ? parsed.jobs : null);
+                if (!rawList) throw new Error('Format feed tidak valid');
+
+                jobs = rawList.map(normalizeJob);
+                saveJobs();
+                renderCalendar();
+                renderJobs();
+                const jam = new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
+                setSyncStatus(`Terhubung ke feed • Update terakhir ${jam}`);
+                if (showFeedback) showToast(`Sinkronisasi berhasil (${jobs.length} job)`);
+            } catch (e) {
+                console.warn('Gagal sync feed:', e);
+                setSyncStatus('Gagal ambil feed online — menampilkan data tersimpan di HP');
+                if (showFeedback) showToast('Gagal mengambil data dari link feed');
+            }
+        }
+
+        function statusBadgeClass(status) {
+            const map = {
+                'Lunas': 'bg-emerald-100 text-emerald-800',
+                'DP': 'bg-amber-100 text-amber-800',
+                'Selesai': 'bg-slate-200 text-slate-700',
+                'Booking': 'bg-blue-100 text-blue-800'
+            };
+            return map[status] || 'bg-slate-100 text-slate-700';
+        }
+
+        function changeYear(delta) {
+            activeYear += delta;
+            document.getElementById('active-year-label').textContent = activeYear;
+            document.getElementById('list-year-label').textContent = activeYear;
+            renderCalendar();
+            renderJobs();
+        }
+
+        function selectMonth(monthIndex) {
+            selectedMonth = monthIndex;
+            renderCalendar();
+            renderJobs();
+            const summary = document.getElementById('selected-month-summary');
+            if (summary && window.innerWidth < 640) {
+                summary.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        }
+
+        function setViewMode(mode) {
+            viewMode = mode;
+            const cal = document.getElementById('calendar-year-view');
+            const summary = document.getElementById('selected-month-summary');
+            const list = document.getElementById('all-jobs-list-view');
+            const btnCal = document.getElementById('btn-view-calendar');
+            const btnList = document.getElementById('btn-view-list');
+
+            if (mode === 'calendar') {
+                cal.classList.remove('hidden');
+                summary.classList.remove('hidden');
+                list.classList.add('hidden');
+                btnCal.className = 'px-3 py-1.5 rounded-lg text-xs font-bold transition bg-white text-slate-900 shadow-sm';
+                btnList.className = 'px-3 py-1.5 rounded-lg text-xs font-bold transition text-slate-600 hover:text-slate-900';
+            } else {
+                cal.classList.add('hidden');
+                summary.classList.add('hidden');
+                list.classList.remove('hidden');
+                btnList.className = 'px-3 py-1.5 rounded-lg text-xs font-bold transition bg-white text-slate-900 shadow-sm';
+                btnCal.className = 'px-3 py-1.5 rounded-lg text-xs font-bold transition text-slate-600 hover:text-slate-900';
+            }
+            renderJobs();
+        }
+
+        function createJobCard(job) {
+            const card = document.createElement('div');
+            card.className = 'rounded-xl border border-slate-200 bg-slate-50/70 p-3 flex flex-col gap-2';
+            card.innerHTML = `
+                <div class="flex items-start justify-between gap-2">
+                    <div class="min-w-0">
+                        <p class="text-[11px] font-bold text-amber-700">${formatDateIndo(job.date)} • ${job.time || '-'}</p>
+                        <h3 class="text-sm font-extrabold text-slate-900 truncate">${escapeHtml(job.client)}</h3>
+                    </div>
+                    <span class="px-2 py-0.5 rounded-full text-[11px] font-bold shrink-0 ${statusBadgeClass(job.status)}">${escapeHtml(job.status)}</span>
+                </div>
+                <div class="text-xs text-slate-600 space-y-0.5">
+                    ${job.pkg ? `<p><span class="font-semibold text-slate-700">Paket:</span> ${escapeHtml(job.pkg)}</p>` : ''}
+                    ${job.location ? `<p><span class="font-semibold text-slate-700">Lokasi:</span> ${escapeHtml(job.location)}</p>` : ''}
+                    ${job.team ? `<p><span class="font-semibold text-slate-700">Tim:</span> ${escapeHtml(job.team)}</p>` : ''}
+                    ${job.notes ? `<p class="text-slate-500 italic">${escapeHtml(job.notes)}</p>` : ''}
+                </div>
+                <div class="flex items-center justify-end gap-2 pt-1 border-t border-slate-200/70">
+                    <button type="button" onclick="openJobModal('${job.id}')" class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-xs font-semibold text-slate-700 hover:bg-slate-100">Edit</button>
+                    <button type="button" onclick="deleteJob('${job.id}')" class="px-2.5 py-1 rounded-lg bg-red-50 border border-red-100 text-xs font-semibold text-red-600 hover:bg-red-100">Hapus</button>
+                </div>
+            `;
+            return card;
+        }
+
+        function escapeHtml(str) {
+            return String(str || '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        function renderCalendar() {
+            const container = document.getElementById('calendar-year-view');
+            if (!container) return;
+            container.innerHTML = '';
+
+            MONTHS_ID.forEach((monthName, idx) => {
+                const prefix = `${activeYear}-${String(idx + 1).padStart(2, '0')}-`;
+                const count = jobs.filter(j => j.date.startsWith(prefix)).length;
+                const isSelected = idx === selectedMonth;
+
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.onclick = () => selectMonth(idx);
+                btn.className = isSelected
+                    ? 'text-left rounded-2xl p-3.5 border-2 border-amber-400 bg-slate-900 text-white shadow-md transition'
+                    : 'text-left rounded-2xl p-3.5 border border-slate-200 bg-white hover:border-amber-300 hover:shadow-sm transition';
+
+                btn.innerHTML = `
+                    <div class="flex items-center justify-between gap-2 mb-2">
+                        <span class="text-sm font-extrabold">${monthName}</span>
+                        <span class="px-2 py-0.5 rounded-full text-[11px] font-bold ${isSelected ? 'bg-amber-400 text-slate-900' : (count > 0 ? 'bg-amber-100 text-amber-800' : 'bg-slate-100 text-slate-500')}">
+                            ${count} Job
+                        </span>
+                    </div>
+                    <p class="text-[11px] ${isSelected ? 'text-slate-300' : 'text-slate-500'}">
+                        ${count > 0 ? 'Ketuk untuk lihat jadwal' : 'Belum ada jadwal'}
+                    </p>
+                `;
+                container.appendChild(btn);
+            });
+        }
+
+        function renderJobs() {
+            // Render Ringkasan Bulan Dipilih
+            const monthTitle = document.getElementById('selected-month-title');
+            const monthCount = document.getElementById('selected-month-count');
+            const monthListEl = document.getElementById('selected-month-jobs');
+
+            const prefix = `${activeYear}-${String(selectedMonth + 1).padStart(2, '0')}-`;
+            const monthJobs = jobs
+                .filter(j => j.date.startsWith(prefix))
+                .sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time));
+
+            if (monthTitle) monthTitle.textContent = `${MONTHS_ID[selectedMonth]} ${activeYear}`;
+            if (monthCount) monthCount.textContent = `${monthJobs.length} Job`;
+
+            if (monthListEl) {
+                monthListEl.innerHTML = '';
+                if (monthJobs.length === 0) {
+                    monthListEl.innerHTML = `<p class="text-xs text-slate-500 bg-slate-50 rounded-xl p-3 text-center">Belum ada jadwal job di bulan ${MONTHS_ID[selectedMonth]} ${activeYear}.</p>`;
+                } else {
+                    monthJobs.forEach(job => monthListEl.appendChild(createJobCard(job)));
+                }
+            }
+
+            // Render Semua Job Tahun Aktif
+            const allContainer = document.getElementById('all-jobs-container');
+            if (allContainer) {
+                const q = (document.getElementById('search-job-input')?.value || '').trim().toLowerCase();
+                const yearJobs = jobs
+                    .filter(j => j.date.startsWith(`${activeYear}-`))
+                    .filter(j => !q || `${j.client} ${j.location} ${j.team} ${j.pkg} ${j.notes}`.toLowerCase().includes(q))
+                    .sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time));
+
+                allContainer.innerHTML = '';
+                if (yearJobs.length === 0) {
+                    allContainer.innerHTML = `<p class="text-xs text-slate-500 bg-slate-50 rounded-xl p-4 text-center">Tidak ada jadwal yang cocok di tahun ${activeYear}.</p>`;
+                } else {
+                    yearJobs.forEach(job => allContainer.appendChild(createJobCard(job)));
+                }
+            }
+        }
+
+        function openJobModal(jobId = '') {
+            const modal = document.getElementById('job-modal');
+            const title = document.getElementById('modal-title');
+            const idInput = document.getElementById('job-id');
+            const dateInput = document.getElementById('job-date');
+            const timeInput = document.getElementById('job-time');
+            const clientInput = document.getElementById('job-client');
+            const pkgInput = document.getElementById('job-package');
+            const statusInput = document.getElementById('job-status');
+            const locInput = document.getElementById('job-location');
+            const teamInput = document.getElementById('job-team');
+            const notesInput = document.getElementById('job-notes');
+
+            if (jobId) {
+                const job = jobs.find(j => j.id === jobId);
+                if (!job) return;
+                title.textContent = 'Edit Job';
+                idInput.value = job.id;
+                dateInput.value = job.date;
+                timeInput.value = job.time || '08:00';
+                clientInput.value = job.client;
+                pkgInput.value = job.pkg || '';
+                statusInput.value = job.status || 'Booking';
+                locInput.value = job.location || '';
+                teamInput.value = job.team || '';
+                notesInput.value = job.notes || '';
+            } else {
+                title.textContent = 'Tambah Job Baru';
+                idInput.value = '';
+                const m = String(selectedMonth + 1).padStart(2, '0');
+                dateInput.value = `${activeYear}-${m}-01`;
+                timeInput.value = '08:00';
+                clientInput.value = '';
+                pkgInput.value = '';
+                statusInput.value = 'Booking';
+                locInput.value = '';
+                teamInput.value = '';
+                notesInput.value = '';
+            }
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeJobModal() {
+            const modal = document.getElementById('job-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function handleSaveJob(event) {
+            event.preventDefault();
+            const id = document.getElementById('job-id').value.trim();
+            const payload = normalizeJob({
+                id: id || undefined,
+                date: document.getElementById('job-date').value,
+                time: document.getElementById('job-time').value,
+                client: document.getElementById('job-client').value.trim(),
+                pkg: document.getElementById('job-package').value.trim(),
+                status: document.getElementById('job-status').value,
+                location: document.getElementById('job-location').value.trim(),
+                team: document.getElementById('job-team').value.trim(),
+                notes: document.getElementById('job-notes').value.trim()
+            });
+
+            if (id) {
+                jobs = jobs.map(j => (j.id === id ? payload : j));
+                showToast('Jadwal berhasil diperbarui');
+            } else {
+                jobs.push(payload);
+                showToast('Jadwal baru ditambahkan');
+            }
+
+            const [y, m] = payload.date.split('-');
+            if (y && m) {
+                activeYear = Number(y);
+                selectedMonth = Number(m) - 1;
+                document.getElementById('active-year-label').textContent = activeYear;
+                document.getElementById('list-year-label').textContent = activeYear;
+            }
+
+            saveJobs();
+            renderCalendar();
+            renderJobs();
+            closeJobModal();
+        }
+
+        function deleteJob(jobId) {
+            jobs = jobs.filter(j => j.id !== jobId);
+            saveJobs();
+            renderCalendar();
+            renderJobs();
+            showToast('Jadwal dihapus');
+        }
+
+        function exportJobsJson() {
+            const blob = new Blob([JSON.stringify({ jobs }, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `jadwal-aghna-${activeYear}.json`;
+            a.click();
+            URL.revokeObjectURL(url);
+            showToast('File JSON jadwal berhasil diunduh');
+        }
+
+        function importJobsJson(event) {
+            const file = event.target.files?.[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = () => {
+                try {
+                    const parsed = JSON.parse(String(reader.result || '{}'));
+                    const rawList = Array.isArray(parsed) ? parsed : (Array.isArray(parsed.jobs) ? parsed.jobs : null);
+                    if (!rawList) throw new Error('Format tidak sesuai');
+                    jobs = rawList.map(normalizeJob);
+                    saveJobs();
+                    renderCalendar();
+                    renderJobs();
+                    showToast(`Berhasil import ${jobs.length} jadwal`);
+                } catch (e) {
+                    console.warn('Gagal import JSON:', e);
+                    showToast('File JSON tidak valid');
+                } finally {
+                    event.target.value = '';
+                }
+            };
+            reader.readAsText(file);
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            loadJobs();
+            const todayLabel = document.getElementById('today-date-label');
+            if (todayLabel) {
+                todayLabel.textContent = `Hari ini: ${formatDateIndo(getTodayISO())}`;
+            }
+            document.getElementById('active-year-label').textContent = activeYear;
+            document.getElementById('list-year-label').textContent = activeYear;
+            setViewMode('calendar');
+            renderCalendar();
+            renderJobs();
+            syncRemoteJobs(false);
+            if (typeof lucide !== 'undefined') lucide.createIcons();
+        });
+    </script>
+</body>
+</html>
