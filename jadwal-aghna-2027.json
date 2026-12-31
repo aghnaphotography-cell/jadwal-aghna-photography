@@ -1,0 +1,80 @@
+[
+  {
+    "id": "job-1798740437781",
+    "date": "2027-01-02",
+    "startTime": "",
+    "endTime": "",
+    "akadTime": "",
+    "cppArrivalTime": "",
+    "vendor": "Warsih Febriyanti MUA",
+    "client": "",
+    "category": "Engagement",
+    "pkg": "",
+    "mc": "",
+    "entertainment": "",
+    "videography": {
+      "videoShooting": false,
+      "videoShootingVendor": "",
+      "cinematic": false,
+      "cinematicVendor": "",
+      "wcc": false,
+      "wccVendor": "",
+      "liveStreaming": false,
+      "liveStreamingVendor": ""
+    },
+    "videoWcc": "",
+    "status": "Terjadwal",
+    "address": {
+      "dusun": "Kp. Pintu, Pebayuran",
+      "rtRw": "",
+      "desa": "",
+      "kec": "",
+      "kab": "",
+      "provinsi": ""
+    },
+    "location": "Kp./Dusun Kp. Pintu, Pebayuran",
+    "shareLoc": "",
+    "team": "Agas & Anjelo",
+    "freelancePhotographer": "",
+    "notes": ""
+  },
+  {
+    "id": "job-1798740902759",
+    "date": "2027-01-03",
+    "startTime": "07:00",
+    "endTime": "14:00",
+    "akadTime": "09:00",
+    "cppArrivalTime": "08:00",
+    "vendor": "HILDA SYADIAH & MUHAMAD FAHRIZAL",
+    "client": "HILDA SYADIAH & MUHAMAD FAHRIZAL",
+    "category": "Wedding",
+    "pkg": "2 Roll",
+    "mc": "Ada",
+    "entertainment": "Seni Topeng",
+    "videography": {
+      "videoShooting": false,
+      "videoShootingVendor": "",
+      "cinematic": false,
+      "cinematicVendor": "",
+      "wcc": false,
+      "wccVendor": "",
+      "liveStreaming": false,
+      "liveStreamingVendor": ""
+    },
+    "videoWcc": "",
+    "status": "DP",
+    "address": {
+      "dusun": "Jamantri 1",
+      "rtRw": "",
+      "desa": "Sabajaya",
+      "kec": "Tirtajaya",
+      "kab": "Karawang",
+      "provinsi": "Jawa Barat"
+    },
+    "location": "Kp./Dusun Jamantri 1, Desa Sabajaya, Kec. Tirtajaya, Kab. Karawang, Jawa Barat",
+    "shareLoc": "https://www.google.com/maps?q=-6.0637942,107.2524259&z=17&hl=id",
+    "team": "Bose & Agas",
+    "freelancePhotographer": "",
+    "notes": ""
+  }
+]
