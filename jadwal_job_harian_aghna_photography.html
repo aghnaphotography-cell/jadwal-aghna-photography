@@ -3,77 +3,36 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Jadwal Job Harian - Aghna Photography</title>
+    <title>Jadwal Job Aghna Photography</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Inter -->
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Font Inter -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <!-- Lucide Icons -->
-    <script src="https://unpkg.com/lucide@latest"></script>
-    <script>
-        if (typeof tailwind !== 'undefined') {
-            tailwind.config = {
-                theme: {
-                    extend: {
-                        fontFamily: {
-                            sans: ['Inter', 'sans-serif'],
-                        },
-                    }
-                }
-            };
-        }
-    </script>
     <style>
-        body {
-            font-family: 'Inter', sans-serif;
-            background-color: #f8fafc;
-        }
-        /* Custom scrollbar */
-        ::-webkit-scrollbar {
-            width: 6px;
-            height: 6px;
-        }
-        ::-webkit-scrollbar-track {
-            background: #f1f5f9;
-        }
-        ::-webkit-scrollbar-thumb {
-            background: #cbd5e1;
-            border-radius: 9999px;
-        }
-        ::-webkit-scrollbar-thumb:hover {
-            background: #94a3b8;
-        }
+        body { font-family: 'Inter', sans-serif; }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
     </style>
 </head>
-<body class="text-slate-800 antialiased min-h-screen flex flex-col">
-
-    <!-- Header -->
-    <header class="bg-slate-900 text-white sticky top-0 z-30 shadow-md border-b border-slate-800">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3.5 flex items-center justify-between gap-3">
+<body class="bg-slate-50 text-slate-900 min-h-screen flex flex-col">
+    <!-- Header Utama -->
+    <header class="sticky top-0 z-30 bg-slate-900 text-white shadow-md">
+        <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
             <div class="flex items-center gap-3 min-w-0">
-                <div class="w-10 h-10 rounded-xl bg-amber-500/20 border border-amber-400/30 flex items-center justify-center text-amber-400 shrink-0 overflow-hidden">
-                    <img id="brand-logo-img" src="" alt="Logo Aghna Photography" class="w-full h-full object-cover hidden">
-                    <i id="brand-logo-fallback" data-lucide="camera" class="w-5 h-5"></i>
+                <div class="w-10 h-10 rounded-xl bg-amber-400 text-slate-900 flex items-center justify-center font-extrabold text-lg shrink-0 shadow">
+                    AP
                 </div>
                 <div class="min-w-0">
-                    <div class="flex items-center gap-2 min-w-0">
-                        <h1 class="text-base sm:text-lg font-bold tracking-tight truncate">Aghna Photography</h1>
-                        <label for="brand-logo-input" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-[11px] font-medium text-amber-300 cursor-pointer transition shrink-0" title="Unggah foto atau logo Aghna Photography">
-                            <i data-lucide="upload" class="w-3 h-3"></i>
-                            <span>Unggah Logo</span>
-                        </label>
-                        <button id="brand-logo-reset" type="button" onclick="resetBrandLogo()" class="hidden p-1 rounded-lg bg-slate-800 hover:bg-rose-900/60 border border-slate-700 text-slate-400 hover:text-rose-300 transition shrink-0" title="Hapus logo kustom">
-                            <i data-lucide="x" class="w-3 h-3"></i>
-                        </button>
-                        <input id="brand-logo-input" type="file" accept="image/*" class="hidden" onchange="handleBrandLogoUpload(event)">
-                    </div>
-                    <p class="text-xs text-slate-400 truncate" id="today-date-label">Jadwal Job Harian</p>
+                    <h1 class="text-sm sm:text-base font-bold tracking-tight truncate">Aghna Photography</h1>
+                    <p id="today-date-label" class="text-[11px] sm:text-xs text-slate-300 truncate">Jadwal Job 1 Tahun</p>
                 </div>
             </div>
             <div class="flex items-center gap-2 shrink-0">
-                <button onclick="openJobModal()" class="inline-flex items-center gap-2 bg-amber-500 hover:bg-amber-400 text-slate-950 font-semibold text-sm px-3.5 sm:px-4 py-2 rounded-xl shadow-sm transition active:scale-95">
+                <button type="button" onclick="openJobModal()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-900 font-bold text-xs sm:text-sm transition shadow">
                     <i data-lucide="plus" class="w-4 h-4"></i>
                     <span>Tambah Job</span>
                 </button>
@@ -81,613 +40,194 @@
         </div>
     </header>
 
-    <!-- Main Content -->
-    <main class="max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 flex-1 space-y-6">
-
-        <!-- Summary Cards -->
-        <section class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
-            <div class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm flex items-center gap-3.5">
-                <div class="w-11 h-11 rounded-xl bg-slate-100 text-slate-700 flex items-center justify-center shrink-0">
-                    <i data-lucide="calendar-check" class="w-5 h-5"></i>
-                </div>
-                <div>
-                    <p class="text-xs font-medium text-slate-500">Job Tanggal Ini</p>
-                    <p class="text-2xl font-bold text-slate-900" id="stat-day-total">0</p>
-                </div>
+    <!-- Konten Utama -->
+    <main class="flex-1 max-w-5xl w-full mx-auto px-4 py-4 space-y-4">
+        <!-- Navigasi Tahun & Mode Tampilan -->
+        <section class="bg-white rounded-2xl border border-slate-200 p-3 sm:p-4 shadow-sm flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-2">
+                <button type="button" onclick="changeYear(-1)" class="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 transition" aria-label="Tahun sebelumnya">
+                    <i data-lucide="chevron-left" class="w-4 h-4"></i>
+                </button>
+                <span id="active-year-label" class="text-base sm:text-lg font-extrabold text-slate-900 min-w-[64px] text-center">2027</span>
+                <button type="button" onclick="changeYear(1)" class="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 transition" aria-label="Tahun berikutnya">
+                    <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                </button>
             </div>
-            <div class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm flex items-center gap-3.5">
-                <div class="w-11 h-11 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center shrink-0">
-                    <i data-lucide="clock" class="w-5 h-5"></i>
-                </div>
-                <div>
-                    <p class="text-xs font-medium text-slate-500">Terjadwal</p>
-                    <p class="text-2xl font-bold text-slate-900" id="stat-scheduled">0</p>
-                </div>
-            </div>
-            <div class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm flex items-center gap-3.5">
-                <div class="w-11 h-11 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center shrink-0">
-                    <i data-lucide="loader" class="w-5 h-5"></i>
-                </div>
-                <div>
-                    <p class="text-xs font-medium text-slate-500">Berlangsung</p>
-                    <p class="text-2xl font-bold text-slate-900" id="stat-ongoing">0</p>
-                </div>
-            </div>
-            <div class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm flex items-center gap-3.5">
-                <div class="w-11 h-11 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
-                    <i data-lucide="check-circle-2" class="w-5 h-5"></i>
-                </div>
-                <div>
-                    <p class="text-xs font-medium text-slate-500">Selesai</p>
-                    <p class="text-2xl font-bold text-slate-900" id="stat-done">0</p>
-                </div>
+            <div class="flex items-center gap-1.5 bg-slate-100 p-1 rounded-xl">
+                <button id="btn-view-calendar" type="button" onclick="setViewMode('calendar')" class="px-3 py-1.5 rounded-lg text-xs font-bold transition bg-white text-slate-900 shadow-sm">
+                    Kalender 1 Tahun
+                </button>
+                <button id="btn-view-list" type="button" onclick="setViewMode('list')" class="px-3 py-1.5 rounded-lg text-xs font-bold transition text-slate-600 hover:text-slate-900">
+                    Semua Daftar
+                </button>
             </div>
         </section>
 
-        <!-- Controls & View Switcher -->
-        <section class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-4 space-y-4">
-            <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
-                <!-- View Tabs -->
-                <div class="inline-flex bg-slate-100 p-1 rounded-xl self-start">
-                    <button id="tab-calendar" onclick="setViewMode('calendar')" class="px-4 py-1.5 rounded-lg text-sm font-semibold transition bg-white text-slate-900 shadow-sm">
-                        Kalender
-                    </button>
-                    <button id="tab-daily" onclick="setViewMode('daily')" class="px-4 py-1.5 rounded-lg text-sm font-semibold transition text-slate-600 hover:text-slate-900">
-                        Jadwal Harian
-                    </button>
-                    <button id="tab-all" onclick="setViewMode('all')" class="px-4 py-1.5 rounded-lg text-sm font-semibold transition text-slate-600 hover:text-slate-900">
-                        Semua Jadwal
-                    </button>
-                </div>
-
-                <!-- Search -->
-                <div class="relative flex-1 md:max-w-xs">
-                    <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
-                    <input id="search-input" type="text" placeholder="Cari vendor, klien, fotografer, lokasi..." oninput="renderJobs()" class="w-full pl-10 pr-4 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-amber-500/40 focus:border-amber-500 transition">
-                </div>
-            </div>
-
-            <!-- Date Navigation (Shown in Daily Mode) -->
-            <div id="date-nav-bar" class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-3 border-t border-slate-100">
+        <!-- Ringkasan Bulan Dipilih (Nyaman di HP) -->
+        <section id="selected-month-summary" class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm space-y-3">
+            <div class="flex items-center justify-between gap-2">
                 <div>
-                    <h2 class="text-lg font-bold text-slate-900" id="selected-date-heading">Hari Ini</h2>
-                    <p class="text-xs text-slate-500" id="selected-date-subtitle">Agenda pemotretan dan liputan untuk tanggal yang dipilih.</p>
+                    <p class="text-[11px] font-semibold uppercase tracking-wider text-amber-600">Ringkasan Bulan Dipilih</p>
+                    <h2 id="selected-month-title" class="text-base sm:text-lg font-extrabold text-slate-900">Januari 2027</h2>
                 </div>
-                <div class="flex flex-wrap items-center gap-2">
-                    <button onclick="shiftDate(-1)" class="inline-flex items-center justify-center p-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 transition" title="Hari Sebelumnya">
-                        <i data-lucide="chevron-left" class="w-4 h-4"></i>
-                    </button>
-                    <button onclick="goToOffset(0)" class="px-3 py-1.5 text-xs font-semibold rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 transition">
-                        Hari Ini
-                    </button>
-                    <button onclick="goToOffset(1)" class="px-3 py-1.5 text-xs font-semibold rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 transition">
-                        Besok
-                    </button>
-                    <input id="date-picker" type="date" onchange="onDatePick(this.value)" class="px-3 py-1.5 text-sm font-medium rounded-xl border border-slate-200 bg-slate-50 text-slate-800 focus:outline-none focus:ring-2 focus:ring-amber-500/40 focus:border-amber-500">
-                    <button onclick="shiftDate(1)" class="inline-flex items-center justify-center p-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 transition" title="Hari Berikutnya">
-                        <i data-lucide="chevron-right" class="w-4 h-4"></i>
-                    </button>
-                </div>
+                <span id="selected-month-count" class="px-2.5 py-1 rounded-full bg-slate-900 text-amber-300 text-xs font-bold">0 Job</span>
+            </div>
+            <div id="selected-month-jobs" class="space-y-2">
+                <!-- Daftar job bulan terpilih dirender lewat JS -->
             </div>
         </section>
 
-        <!-- Calendar View (Shown in Calendar Mode) -->
-        <section id="calendar-section" class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-4 sm:p-5 space-y-4">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                <div>
-                    <h2 class="text-base sm:text-lg font-bold text-slate-900" id="calendar-month-label">Kalender Tahun 2027</h2>
-                    <p class="text-xs text-slate-500">Tampilan 1 tahun penuh — pilih bulan atau klik tanggal untuk melihat/menambah jadwal.</p>
-                </div>
-                <div class="flex flex-wrap items-center gap-1.5">
-                    <button onclick="shiftYear(-1)" class="p-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 transition" title="Tahun Sebelumnya">
-                        <i data-lucide="chevron-left" class="w-4 h-4"></i>
-                    </button>
-                    <button onclick="goToTodayCalendar()" class="px-3 py-1.5 text-xs font-semibold rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 transition">
-                        Tahun Ini
-                    </button>
-                    <button onclick="shiftYear(1)" class="p-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 transition" title="Tahun Berikutnya">
-                        <i data-lucide="chevron-right" class="w-4 h-4"></i>
-                    </button>
-                </div>
-            </div>
-
-            <!-- Quick Month Selector Bar -->
-            <div id="month-selector-bar" class="flex items-center gap-1.5 overflow-x-auto pb-1"></div>
-
-            <!-- Mobile-Friendly Selected Month Job Summary -->
-            <div id="month-jobs-panel" class="rounded-2xl border border-amber-200/90 bg-amber-50/40 p-3.5 sm:p-4 space-y-2.5">
-                <div class="flex items-center justify-between gap-2">
-                    <div>
-                        <p class="text-[11px] font-semibold uppercase tracking-wider text-amber-800">Ringkasan Bulan Dipilih</p>
-                        <h3 id="month-jobs-heading" class="text-sm sm:text-base font-bold text-slate-900">Januari 2027</h3>
-                    </div>
-                    <span id="month-jobs-badge" class="text-xs font-bold px-2.5 py-1 rounded-full bg-slate-900 text-amber-300">0 job</span>
-                </div>
-                <div id="month-jobs-list" class="space-y-2 max-h-60 overflow-y-auto pr-0.5"></div>
-            </div>
-
-            <!-- 1-Year Calendar Grid (12 Months) -->
-            <div id="calendar-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3.5"></div>
-
-            <!-- Color Legend -->
-            <div class="pt-3 border-t border-slate-100 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-[11px] font-medium text-slate-600">
-                <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-white border border-slate-300"></span> 0 (Kosong)</span>
-                <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-emerald-400"></span> 1 Job</span>
-                <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-yellow-400"></span> 2 Job</span>
-                <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-blue-500"></span> 3 Job</span>
-                <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-pink-400"></span> 4 Job</span>
-                <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-red-500"></span> 5 Job</span>
-                <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-gradient-to-br from-amber-300 via-yellow-500 to-amber-600"></span> 6+ Job (Emas)</span>
-            </div>
+        <!-- Grid 12 Bulan (Kalender Tahunan) -->
+        <section id="calendar-year-view" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
+            <!-- Kartu 12 bulan dirender lewat JS -->
         </section>
 
-        <!-- Jobs List -->
-        <section id="jobs-container" class="space-y-3.5"></section>
+        <!-- Tampilan Daftar Semua Job 1 Tahun -->
+        <section id="all-jobs-list-view" class="hidden space-y-3">
+            <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm space-y-3">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <h2 class="text-base font-extrabold text-slate-900">Semua Job Tahun <span id="list-year-label">2027</span></h2>
+                    <input id="search-job-input" type="text" oninput="renderJobs()" placeholder="Cari klien / lokasi / tim..." class="w-full sm:w-64 px-3 py-2 rounded-xl border border-slate-200 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-amber-400">
+                </div>
+                <div id="all-jobs-container" class="space-y-2">
+                    <!-- Semua job dirender lewat JS -->
+                </div>
+            </div>
+        </section>
     </main>
 
-    <!-- Footer -->
-    <footer class="py-5 text-center text-xs text-slate-400 border-t border-slate-200/70 bg-white/50 space-y-2">
+    <!-- Footer Sinkronisasi & Backup -->
+    <footer class="mt-8 border-t border-slate-200 bg-white py-5 text-center space-y-3">
         <div class="flex flex-wrap items-center justify-center gap-2 px-4">
-            <button type="button" onclick="exportJobsJson()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 font-semibold transition">
+            <button type="button" onclick="syncRemoteJobs(true)" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-900 text-amber-300 hover:bg-slate-800 font-semibold text-xs transition">
+                <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+                <span>Sync Link Otomatis</span>
+            </button>
+            <button type="button" onclick="exportJobsJson()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 font-semibold text-xs transition">
                 <i data-lucide="download" class="w-3.5 h-3.5"></i>
                 <span>Export JSON</span>
             </button>
-            <label for="import-json-input" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 font-semibold cursor-pointer transition">
+            <label for="import-json-input" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 font-semibold text-xs cursor-pointer transition">
                 <i data-lucide="upload" class="w-3.5 h-3.5"></i>
                 <span>Import JSON</span>
             </label>
             <input id="import-json-input" type="file" accept="application/json,.json" class="hidden" onchange="importJobsJson(event)">
         </div>
-        <p>Aghna Photography • Jadwal Job Harian (Data tersimpan lokal di perangkat ini)</p>
+        <p id="sync-status-label" class="text-[11px] text-slate-500 px-4">Mode lokal aktif (atur REMOTE_FEED_URL atau ?feed=URL_JSON di link WA)</p>
+        <p class="text-[11px] text-slate-400">Aghna Photography • Jadwal Job Harian & Tahunan</p>
     </footer>
 
     <!-- Modal Tambah / Edit Job -->
-    <div id="job-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm">
-        <div class="bg-white rounded-2xl shadow-2xl w-full max-w-lg max-h-[90vh] overflow-y-auto border border-slate-200">
-            <div class="flex items-center justify-between px-5 py-4 border-b border-slate-100 sticky top-0 bg-white z-10">
-                <div>
-                    <h3 class="text-base font-bold text-slate-900" id="modal-title">Tambah Job Baru</h3>
-                    <p class="text-xs text-slate-500">Vendor / Klien wajib diisi, nama klien tambahan & jam opsional.</p>
-                </div>
-                <button onclick="closeJobModal()" class="p-2 rounded-xl text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition">
-                    <i data-lucide="x" class="w-5 h-5"></i>
+    <div id="job-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 p-4 backdrop-blur-sm">
+        <div class="bg-white rounded-2xl w-full max-w-md max-h-[90vh] overflow-y-auto shadow-2xl border border-slate-200">
+            <div class="sticky top-0 bg-white px-4 py-3 border-b border-slate-100 flex items-center justify-between">
+                <h3 id="modal-title" class="text-base font-extrabold text-slate-900">Tambah Job Baru</h3>
+                <button type="button" onclick="closeJobModal()" class="p-1.5 rounded-lg hover:bg-slate-100 text-slate-500">
+                    <i data-lucide="x" class="w-4 h-4"></i>
                 </button>
             </div>
-            <form id="job-form" onsubmit="handleSaveJob(event)" class="p-5 space-y-4">
+            <form id="job-form" onsubmit="handleSaveJob(event)" class="p-4 space-y-3">
                 <input type="hidden" id="job-id">
-
-                <!-- Vendor / Klien (Utama / Wajib) -->
-                <div>
-                    <label class="block text-xs font-semibold text-slate-700 mb-1.5">Vendor / Klien <span class="text-rose-500">*</span></label>
-                    <input id="job-vendor" type="text" required list="vendor-suggestions" placeholder="Contoh: Warsih Febriyanti MUA / Direct" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-amber-500/40 focus:border-amber-500">
-                    <datalist id="vendor-suggestions">
-                        <option value="Direct / Klien Langsung">
-                        <option value="Warsih Febriyanti MUA">
-                        <option value="Yuflow Decor">
-                        <option value="Aghna Wedding Organizer">
-                    </datalist>
-                </div>
-
-                <!-- Klien (Opsional) -->
-                <div>
-                    <label class="block text-xs font-semibold text-slate-700 mb-1.5">Nama Klien / Pengantin <span class="text-slate-400 font-normal">(opsional)</span></label>
-                    <input id="job-client" type="text" placeholder="Contoh: Siti & Budi" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-amber-500/40 focus:border-amber-500">
-                </div>
-
-                <!-- Tanggal & Kategori -->
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                    <div>
-                        <label class="block text-xs font-semibold text-slate-700 mb-1.5">Tanggal Job <span class="text-rose-500">*</span></label>
-                        <input id="job-date" type="date" required class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-amber-500/40 focus:border-amber-500">
-                    </div>
-                    <div>
-                        <label class="block text-xs font-semibold text-slate-700 mb-1.5">Kategori / Paket</label>
-                        <select id="job-category" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-amber-500/40 focus:border-amber-500">
-                            <option value="Engagement">Engagement</option>
-                            <option value="Akad">Akad</option>
-                            <option value="Wedding">Wedding</option>
-                            <option value="Birthday">Birthday</option>
-                            <option value="Graduation">Graduation</option>
-                            <option value="Couple">Couple</option>
-                            <option value="Prewedding">Prewedding</option>
-                            <option value="Maternity">Maternity</option>
-                            <option value="Aqiqah">Aqiqah</option>
-                            <option value="Khitanan">Khitanan</option>
-                            <option value="Acara Lainnya">Acara Lainnya</option>
-                        </select>
-                    </div>
-                </div>
-
-                <!-- Nama Paket yang Dipilih (Opsional) -->
-                <div>
-                    <label class="block text-xs font-semibold text-slate-700 mb-1.5">Nama Paket yang Dipilih Klien / Vendor <span class="text-slate-400 font-normal">(opsional)</span></label>
-                    <input id="job-package-name" type="text" placeholder="Contoh: Paket Silver Akad, Unlimited 1 Hari" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-amber-500/40 focus:border-amber-500">
-                </div>
-
-                <!-- Jam Mulai & Selesai (Opsional) -->
                 <div class="grid grid-cols-2 gap-3">
                     <div>
-                        <label class="block text-xs font-semibold text-slate-700 mb-1.5">Jam Mulai <span class="text-slate-400 font-normal">(opsional)</span></label>
-                        <input id="job-start" type="time" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-amber-500/40 focus:border-amber-500">
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Tanggal</label>
+                        <input id="job-date" type="date" required class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-amber-400">
                     </div>
                     <div>
-                        <label class="block text-xs font-semibold text-slate-700 mb-1.5">Jam Selesai <span class="text-slate-400 font-normal">(opsional)</span></label>
-                        <input id="job-end" type="time" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-amber-500/40 focus:border-amber-500">
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Jam</label>
+                        <input id="job-time" type="time" value="08:00" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-amber-400">
                     </div>
                 </div>
-
-                <!-- Jam Akad / Acara (Opsional) -->
                 <div>
-                    <label class="block text-xs font-semibold text-slate-700 mb-1.5">Jam Akad / Acara <span class="text-slate-400 font-normal">(opsional)</span></label>
-                    <input id="job-akad-time" type="time" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-amber-500/40 focus:border-amber-500">
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">Nama Klien / Vendor</label>
+                    <input id="job-client" type="text" required placeholder="Contoh: Pernikahan Rina & Budi" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-amber-400">
                 </div>
-
-                <!-- Acara (Opsional) -->
-                <div>
-                    <label class="block text-xs font-semibold text-slate-700 mb-1.5">Pemandu Acara <span class="text-slate-400 font-normal">(opsional)</span></label>
-                    <select id="job-event" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-amber-500/40 focus:border-amber-500">
-                        <option value="">-- Pilih Pemandu Acara --</option>
-                        <option value="MC">MC</option>
-                        <option value="Tidak Ada">Tidak Ada</option>
-                    </select>
-                </div>
-
-                <!-- Hiburan / Upacara Adat (Opsional) -->
-                <div>
-                    <label class="block text-xs font-semibold text-slate-700 mb-1.5">Hiburan / Upacara Adat <span class="text-slate-400 font-normal">(opsional, bisa pilih lebih dari satu)</span></label>
-                    <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
-                        <label class="flex items-center gap-2 p-2.5 rounded-xl border border-slate-200 bg-slate-50/70 cursor-pointer text-xs sm:text-sm font-medium text-slate-800 hover:bg-slate-100/70 transition">
-                            <input type="checkbox" name="job-entertainment" value="Lengser" class="w-4 h-4 rounded border-slate-300 text-amber-500 focus:ring-amber-500/40">
-                            <span>Lengser</span>
-                        </label>
-                        <label class="flex items-center gap-2 p-2.5 rounded-xl border border-slate-200 bg-slate-50/70 cursor-pointer text-xs sm:text-sm font-medium text-slate-800 hover:bg-slate-100/70 transition">
-                            <input type="checkbox" name="job-entertainment" value="Odong-Odong" class="w-4 h-4 rounded border-slate-300 text-amber-500 focus:ring-amber-500/40">
-                            <span>Odong-Odong</span>
-                        </label>
-                        <label class="flex items-center gap-2 p-2.5 rounded-xl border border-slate-200 bg-slate-50/70 cursor-pointer text-xs sm:text-sm font-medium text-slate-800 hover:bg-slate-100/70 transition">
-                            <input type="checkbox" name="job-entertainment" value="Orgen Tunggal" class="w-4 h-4 rounded border-slate-300 text-amber-500 focus:ring-amber-500/40">
-                            <span>Orgen Tunggal</span>
-                        </label>
-                        <label class="flex items-center gap-2 p-2.5 rounded-xl border border-slate-200 bg-slate-50/70 cursor-pointer text-xs sm:text-sm font-medium text-slate-800 hover:bg-slate-100/70 transition">
-                            <input type="checkbox" name="job-entertainment" value="Seni Topeng" class="w-4 h-4 rounded border-slate-300 text-amber-500 focus:ring-amber-500/40">
-                            <span>Seni Topeng</span>
-                        </label>
-                        <label class="flex items-center gap-2 p-2.5 rounded-xl border border-slate-200 bg-slate-50/70 cursor-pointer text-xs sm:text-sm font-medium text-slate-800 hover:bg-slate-100/70 transition">
-                            <input type="checkbox" name="job-entertainment" value="Musik Akustik" class="w-4 h-4 rounded border-slate-300 text-amber-500 focus:ring-amber-500/40">
-                            <span>Musik Akustik</span>
-                        </label>
-                        <label class="flex items-center gap-2 p-2.5 rounded-xl border border-slate-200 bg-slate-50/70 cursor-pointer text-xs sm:text-sm font-medium text-slate-800 hover:bg-slate-100/70 transition">
-                            <input type="checkbox" name="job-entertainment" value="Hadroh / Kasidah" class="w-4 h-4 rounded border-slate-300 text-amber-500 focus:ring-amber-500/40">
-                            <span>Hadroh / Kasidah</span>
-                        </label>
-                    </div>
-                </div>
-
-                <!-- Kolom Video & WCC (Opsional) -->
-                <div>
-                    <label class="block text-xs font-semibold text-slate-700 mb-1.5">Layanan Video & WCC <span class="text-slate-400 font-normal">(opsional)</span></label>
-                    <div class="space-y-2.5">
-                        <!-- Video Shooting -->
-                        <div class="p-3 rounded-xl border border-slate-200 bg-slate-50/70 space-y-2">
-                            <label class="flex items-center gap-2.5 cursor-pointer text-sm font-semibold text-slate-800">
-                                <input id="job-video-shooting" type="checkbox" onchange="toggleVideoServiceFields('video-shooting')" class="w-4 h-4 rounded border-slate-300 text-amber-500 focus:ring-amber-500/40">
-                                <span>Video Shooting</span>
-                            </label>
-                            <div id="fields-video-shooting" class="hidden grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
-                                <input id="job-video-shooting-vendor" type="text" placeholder="Nama Vendor Video Shooting" class="w-full px-3 py-2 text-xs rounded-lg border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-amber-500/40 focus:border-amber-500">
-                                <input id="job-video-shooting-package" type="text" placeholder="Nama Paket Video Shooting" class="w-full px-3 py-2 text-xs rounded-lg border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-amber-500/40 focus:border-amber-500">
-                            </div>
-                        </div>
-
-                        <!-- Cinematic -->
-                        <div class="p-3 rounded-xl border border-slate-200 bg-slate-50/70 space-y-2">
-                            <label class="flex items-center gap-2.5 cursor-pointer text-sm font-semibold text-slate-800">
-                                <input id="job-cinematic" type="checkbox" onchange="toggleVideoServiceFields('cinematic')" class="w-4 h-4 rounded border-slate-300 text-amber-500 focus:ring-amber-500/40">
-                                <span>Cinematic</span>
-                            </label>
-                            <div id="fields-cinematic" class="hidden grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
-                                <input id="job-cinematic-vendor" type="text" placeholder="Nama Vendor Cinematic" class="w-full px-3 py-2 text-xs rounded-lg border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-amber-500/40 focus:border-amber-500">
-                                <input id="job-cinematic-package" type="text" placeholder="Nama Paket Cinematic" class="w-full px-3 py-2 text-xs rounded-lg border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-amber-500/40 focus:border-amber-500">
-                            </div>
-                        </div>
-
-                        <!-- Live Streaming -->
-                        <div class="p-3 rounded-xl border border-slate-200 bg-slate-50/70 space-y-2">
-                            <label class="flex items-center gap-2.5 cursor-pointer text-sm font-semibold text-slate-800">
-                                <input id="job-live-streaming" type="checkbox" onchange="toggleVideoServiceFields('live-streaming')" class="w-4 h-4 rounded border-slate-300 text-amber-500 focus:ring-amber-500/40">
-                                <span>Live Streaming</span>
-                            </label>
-                            <div id="fields-live-streaming" class="hidden grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
-                                <input id="job-live-streaming-vendor" type="text" placeholder="Nama Vendor Live Streaming" class="w-full px-3 py-2 text-xs rounded-lg border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-amber-500/40 focus:border-amber-500">
-                                <input id="job-live-streaming-package" type="text" placeholder="Nama Paket Live Streaming" class="w-full px-3 py-2 text-xs rounded-lg border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-amber-500/40 focus:border-amber-500">
-                            </div>
-                        </div>
-
-                        <!-- WCC -->
-                        <div class="p-3 rounded-xl border border-slate-200 bg-slate-50/70 space-y-2">
-                            <label class="flex items-center gap-2.5 cursor-pointer text-sm font-semibold text-slate-800">
-                                <input id="job-wcc" type="checkbox" onchange="toggleVideoServiceFields('wcc')" class="w-4 h-4 rounded border-slate-300 text-amber-500 focus:ring-amber-500/40">
-                                <span>WCC</span>
-                            </label>
-                            <div id="fields-wcc" class="hidden grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
-                                <input id="job-wcc-vendor" type="text" placeholder="Nama Vendor WCC" class="w-full px-3 py-2 text-xs rounded-lg border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-amber-500/40 focus:border-amber-500">
-                                <input id="job-wcc-package" type="text" placeholder="Nama Paket WCC" class="w-full px-3 py-2 text-xs rounded-lg border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-amber-500/40 focus:border-amber-500">
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Lokasi -->
-                <div>
-                    <label class="block text-xs font-semibold text-slate-700 mb-1.5">Lokasi</label>
-                    <input id="job-location" type="text" placeholder="Contoh: Gedung Serbaguna Karawang" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-amber-500/40 focus:border-amber-500">
-                </div>
-
-                <!-- Share Lok (Opsional) -->
-                <div>
-                    <label class="block text-xs font-semibold text-slate-700 mb-1.5">Share Lok / Link Google Maps <span class="text-slate-400 font-normal">(opsional)</span></label>
-                    <input id="job-share-loc" type="url" placeholder="Contoh: https://maps.app.goo.gl/..." class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-amber-500/40 focus:border-amber-500">
-                </div>
-
-                <!-- No WA & Status -->
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div class="grid grid-cols-2 gap-3">
                     <div>
-                        <label class="block text-xs font-semibold text-slate-700 mb-1.5">No. WhatsApp <span class="text-slate-400 font-normal">(opsional)</span></label>
-                        <input id="job-phone" type="tel" placeholder="0812xxxx" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-amber-500/40 focus:border-amber-500">
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Kategori / Paket</label>
+                        <input id="job-package" type="text" placeholder="Wedding / Prewed / Akad" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-amber-400">
                     </div>
                     <div>
-                        <label class="block text-xs font-semibold text-slate-700 mb-1.5">Status</label>
-                        <select id="job-status" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-amber-500/40 focus:border-amber-500">
-                            <option value="Terjadwal">Terjadwal</option>
-                            <option value="Berlangsung">Berlangsung</option>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Status</label>
+                        <select id="job-status" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-amber-400 bg-white">
+                            <option value="Booking">Booking</option>
+                            <option value="DP">DP</option>
+                            <option value="Lunas">Lunas</option>
                             <option value="Selesai">Selesai</option>
                         </select>
                     </div>
                 </div>
-
-                <!-- Fotografer -->
                 <div>
-                    <label class="block text-xs font-semibold text-slate-700 mb-1.5">Fotografer <span class="text-slate-400 font-normal">(opsional)</span></label>
-                    <input id="job-photographer" type="text" placeholder="Contoh: Raka & Diki" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-amber-500/40 focus:border-amber-500">
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">Lokasi</label>
+                    <input id="job-location" type="text" placeholder="Gedung / Alamat lengkap" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-amber-400">
                 </div>
-
-                <!-- Catatan Umum -->
                 <div>
-                    <label class="block text-xs font-semibold text-slate-700 mb-1.5">Catatan / Tim Tambahan <span class="text-slate-400 font-normal">(opsional)</span></label>
-                    <textarea id="job-notes" rows="2" placeholder="Contoh: bawa lampu Godox, standby 30 menit lebih awal" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-amber-500/40 focus:border-amber-500"></textarea>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">Tim / Fotografer</label>
+                    <input id="job-team" type="text" placeholder="Contoh: Andi, Raka, Tim Video" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-amber-400">
                 </div>
-
-                <!-- Catatan Khusus -->
                 <div>
-                    <label class="block text-xs font-semibold text-slate-700 mb-1.5">Catatan Khusus <span class="text-slate-400 font-normal">(opsional)</span></label>
-                    <textarea id="job-special-notes" rows="2" placeholder="Contoh: request tone warm, wajib foto sungkem detail, izin drone" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-amber-300 bg-amber-50/40 focus:outline-none focus:ring-2 focus:ring-amber-500/40 focus:border-amber-500"></textarea>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">Catatan</label>
+                    <textarea id="job-notes" rows="2" placeholder="Detail tambahan (opsional)" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-amber-400"></textarea>
                 </div>
-
-                <div class="flex items-center justify-end gap-2.5 pt-2">
-                    <button type="button" onclick="closeJobModal()" class="px-4 py-2.5 text-sm font-semibold text-slate-600 bg-slate-100 hover:bg-slate-200 rounded-xl transition">Batal</button>
-                    <button type="submit" class="px-5 py-2.5 text-sm font-semibold text-slate-950 bg-amber-500 hover:bg-amber-400 rounded-xl shadow-sm transition active:scale-95">Simpan Jadwal</button>
+                <div class="pt-2 flex items-center justify-end gap-2">
+                    <button type="button" onclick="closeJobModal()" class="px-4 py-2 rounded-xl border border-slate-200 text-slate-600 text-sm font-semibold hover:bg-slate-50">Batal</button>
+                    <button type="submit" class="px-4 py-2 rounded-xl bg-slate-900 text-amber-300 text-sm font-bold hover:bg-slate-800">Simpan Job</button>
                 </div>
             </form>
         </div>
     </div>
 
-    <!-- Modal Konfirmasi Hapus -->
-    <div id="delete-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm">
-        <div class="bg-white rounded-2xl shadow-2xl w-full max-w-sm p-6 border border-slate-200 text-center space-y-4">
-            <div class="w-12 h-12 rounded-full bg-rose-50 text-rose-600 flex items-center justify-center mx-auto">
-                <i data-lucide="trash-2" class="w-6 h-6"></i>
-            </div>
-            <div>
-                <h3 class="text-base font-bold text-slate-900">Hapus Jadwal Ini?</h3>
-                <p class="text-sm text-slate-500 mt-1" id="delete-job-label">Data yang dihapus tidak dapat dikembalikan.</p>
-            </div>
-            <div class="flex items-center justify-center gap-2.5 pt-1">
-                <button onclick="closeDeleteModal()" class="flex-1 px-4 py-2.5 text-sm font-semibold text-slate-600 bg-slate-100 hover:bg-slate-200 rounded-xl transition">Batal</button>
-                <button id="confirm-delete-btn" class="flex-1 px-4 py-2.5 text-sm font-semibold text-white bg-rose-600 hover:bg-rose-500 rounded-xl transition">Hapus</button>
-            </div>
-        </div>
-    </div>
-
-    <!-- Toast Notification -->
-    <div id="toast" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2.5 bg-slate-900 text-white text-sm font-medium px-4 py-3 rounded-xl shadow-lg">
-        <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400"></i>
-        <span id="toast-message">Berhasil</span>
-    </div>
+    <!-- Toast Notifikasi -->
+    <div id="toast" class="fixed bottom-4 left-1/2 -translate-x-1/2 z-50 hidden px-4 py-2.5 rounded-xl bg-slate-900 text-white text-xs sm:text-sm font-semibold shadow-xl"></div>
 
     <script>
         const STORAGE_KEY = 'aghna_photography_jobs_v2';
-        const LOGO_STORAGE_KEY = 'aghna_photography_logo_v1';
-        const VIDEO_SERVICES = [
-            { key: 'video-shooting', prop: 'videoShooting', label: 'Video Shooting' },
-            { key: 'cinematic', prop: 'cinematic', label: 'Cinematic' },
-            { key: 'live-streaming', prop: 'liveStreaming', label: 'Live Streaming' },
-            { key: 'wcc', prop: 'wcc', label: 'WCC' }
+        // Opsional: isi URL feed JSON/Google Apps Script (GET mengembalikan array jobs atau { jobs: [...] })
+        const REMOTE_FEED_URL = '';
+        const MONTHS_ID = [
+            'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni',
+            'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'
         ];
 
         let jobs = [];
+        let activeYear = new Date().getFullYear();
+        let selectedMonth = new Date().getMonth();
         let viewMode = 'calendar';
-        let selectedDate = getTodayISO();
-        let calendarYear = new Date().getFullYear();
-        let calendarMonth = new Date().getMonth();
-        let pendingDeleteId = null;
-
-        function toggleVideoServiceFields(key) {
-            const cb = document.getElementById(`job-${key}`);
-            const box = document.getElementById(`fields-${key}`);
-            if (!cb || !box) return;
-            if (cb.checked) {
-                box.classList.remove('hidden');
-                box.classList.add('grid');
-            } else {
-                box.classList.add('hidden');
-                box.classList.remove('grid');
-            }
-        }
 
         function getTodayISO() {
-            const now = new Date();
-            const y = now.getFullYear();
-            const m = String(now.getMonth() + 1).padStart(2, '0');
-            const d = String(now.getDate()).padStart(2, '0');
-            return `${y}-${m}-${d}`;
+            const d = new Date();
+            const y = d.getFullYear();
+            const m = String(d.getMonth() + 1).padStart(2, '0');
+            const day = String(d.getDate()).padStart(2, '0');
+            return `${y}-${m}-${day}`;
         }
 
-        function formatDateIndo(isoDate) {
-            if (!isoDate) return '-';
-            const parts = isoDate.split('-').map(Number);
-            if (parts.length !== 3) return isoDate;
-            const date = new Date(parts[0], parts[1] - 1, parts[2]);
-            return date.toLocaleDateString('id-ID', {
-                weekday: 'long',
-                day: 'numeric',
-                month: 'long',
-                year: 'numeric'
-            });
-        }
-
-        function escapeHtml(str) {
-            return String(str || '')
-                .replace(/&/g, '&amp;')
-                .replace(/</g, '&lt;')
-                .replace(/>/g, '&gt;')
-                .replace(/"/g, '&quot;')
-                .replace(/'/g, '&#039;');
-        }
-
-        function sanitizeUrl(url) {
-            const trimmed = String(url || '').trim();
-            if (!trimmed) return '';
-            if (/^https?:\/\//i.test(trimmed)) return trimmed;
-            return 'https://' + trimmed;
-        }
-
-        function renderBrandLogo(dataUrl) {
-            const img = document.getElementById('brand-logo-img');
-            const fallback = document.getElementById('brand-logo-fallback');
-            const resetBtn = document.getElementById('brand-logo-reset');
-            if (!img || !fallback) return;
-
-            if (dataUrl) {
-                img.src = dataUrl;
-                img.classList.remove('hidden');
-                fallback.classList.add('hidden');
-                if (resetBtn) resetBtn.classList.remove('hidden');
-            } else {
-                img.removeAttribute('src');
-                img.classList.add('hidden');
-                fallback.classList.remove('hidden');
-                if (resetBtn) resetBtn.classList.add('hidden');
-            }
-        }
-
-        function loadBrandLogo() {
-            try {
-                const savedLogo = localStorage.getItem(LOGO_STORAGE_KEY);
-                renderBrandLogo(savedLogo || '');
-            } catch (e) {
-                console.warn('Gagal memuat logo:', e);
-            }
-        }
-
-        function handleBrandLogoUpload(event) {
-            const file = event.target && event.target.files && event.target.files[0];
-            if (!file) return;
-
-            if (!file.type.startsWith('image/')) {
-                showToast('Pilih file gambar (JPG, PNG, WebP)');
-                return;
-            }
-
-            if (file.size > 2 * 1024 * 1024) {
-                showToast('Ukuran logo maksimal 2 MB');
-                return;
-            }
-
-            const reader = new FileReader();
-            reader.onload = () => {
-                try {
-                    const result = String(reader.result || '');
-                    localStorage.setItem(LOGO_STORAGE_KEY, result);
-                    renderBrandLogo(result);
-                    showToast('Logo Aghna Photography diperbarui');
-                } catch (e) {
-                    console.warn('Gagal menyimpan logo:', e);
-                    showToast('Gagal menyimpan logo ke perangkat');
-                }
-            };
-            reader.readAsDataURL(file);
-            event.target.value = '';
-        }
-
-        function resetBrandLogo() {
-            try {
-                localStorage.removeItem(LOGO_STORAGE_KEY);
-            } catch (e) {
-                console.warn('Gagal menghapus logo:', e);
-            }
-            renderBrandLogo('');
-            showToast('Logo dikembalikan ke bawaan');
-        }
-
-        function normalizeEntertainmentList(val) {
-            if (Array.isArray(val)) return val.map(v => String(v).trim()).filter(Boolean);
-            if (typeof val === 'string' && val.trim()) {
-                return val.split(',').map(v => v.trim()).filter(Boolean);
-            }
-            return [];
-        }
-
-        function normalizeVideoService(val) {
-            if (val && typeof val === 'object') {
-                return {
-                    enabled: Boolean(val.enabled),
-                    vendor: String(val.vendor || '').trim(),
-                    packageName: String(val.packageName || '').trim()
-                };
-            }
-            return { enabled: false, vendor: '', packageName: '' };
+        function formatDateIndo(iso) {
+            if (!iso || !iso.includes('-')) return iso || '-';
+            const [y, m, d] = iso.split('-');
+            const monthName = MONTHS_ID[Number(m) - 1] || m;
+            return `${Number(d)} ${monthName} ${y}`;
         }
 
         function normalizeJob(raw) {
-            const job = raw && typeof raw === 'object' ? raw : {};
-            const videoServices = job.videoServices && typeof job.videoServices === 'object' ? job.videoServices : {};
             return {
-                id: job.id || String(Date.now() + Math.random()),
-                vendor: String(job.vendor || '').trim(),
-                client: String(job.client || '').trim(),
-                date: String(job.date || getTodayISO()),
-                category: String(job.category || 'Wedding'),
-                packageName: String(job.packageName || '').trim(),
-                startTime: String(job.startTime || ''),
-                endTime: String(job.endTime || ''),
-                akadTime: String(job.akadTime || ''),
-                event: String(job.event || ''),
-                entertainment: normalizeEntertainmentList(job.entertainment),
-                videoServices: {
-                    videoShooting: normalizeVideoService(videoServices.videoShooting),
-                    cinematic: normalizeVideoService(videoServices.cinematic),
-                    liveStreaming: normalizeVideoService(videoServices.liveStreaming),
-                    wcc: normalizeVideoService(videoServices.wcc)
-                },
-                location: String(job.location || '').trim(),
-                shareLoc: String(job.shareLoc || '').trim(),
-                phone: String(job.phone || '').trim(),
-                status: ['Terjadwal', 'Berlangsung', 'Selesai'].includes(job.status) ? job.status : 'Terjadwal',
-                photographer: String(job.photographer || '').trim(),
-                notes: String(job.notes || '').trim(),
-                specialNotes: String(job.specialNotes || '').trim()
+                id: raw.id || `job_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
+                date: raw.date || getTodayISO(),
+                time: raw.time || '08:00',
+                client: raw.client || raw.title || 'Tanpa Nama',
+                pkg: raw.pkg || raw.package || '',
+                status: raw.status || 'Booking',
+                location: raw.location || '',
+                team: raw.team || raw.photographer || '',
+                notes: raw.notes || ''
             };
         }
 
         function loadJobs() {
             try {
                 const raw = localStorage.getItem(STORAGE_KEY);
-                if (raw) {
-                    const parsed = JSON.parse(raw);
-                    jobs = Array.isArray(parsed) ? parsed.map(normalizeJob) : [];
-                } else {
-                    jobs = [];
-                }
+                const parsed = raw ? JSON.parse(raw) : [];
+                jobs = Array.isArray(parsed) ? parsed.map(normalizeJob) : [];
             } catch (e) {
                 console.warn('Gagal memuat jadwal:', e);
                 jobs = [];
@@ -703,655 +243,360 @@
             }
         }
 
-        function exportJobsJson() {
+        function showToast(message) {
+            const el = document.getElementById('toast');
+            if (!el) return;
+            el.textContent = message;
+            el.classList.remove('hidden');
+            clearTimeout(window.__toastTimer);
+            window.__toastTimer = setTimeout(() => el.classList.add('hidden'), 2600);
+        }
+
+        function setSyncStatus(text) {
+            const el = document.getElementById('sync-status-label');
+            if (el) el.textContent = text;
+        }
+
+        function getEffectiveFeedUrl() {
+            const params = new URLSearchParams(window.location.search);
+            const fromQuery = (params.get('feed') || '').trim();
+            if (fromQuery && /^https?:\/\//i.test(fromQuery)) return fromQuery;
+            return (REMOTE_FEED_URL || '').trim();
+        }
+
+        async function syncRemoteJobs(showFeedback = false) {
+            const feedUrl = getEffectiveFeedUrl();
+            if (!feedUrl) {
+                setSyncStatus('Mode lokal aktif (bisa pakai ?feed=URL_JSON di link WA)');
+                if (showFeedback) showToast('Belum ada URL feed. Tambahkan ?feed=... di link WA');
+                return;
+            }
+
             try {
-                const payload = {
-                    brand: 'Aghna Photography',
-                    exportedAt: new Date().toISOString(),
-                    year: calendarYear,
-                    jobs
-                };
-                const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
-                const url = URL.createObjectURL(blob);
-                const a = document.createElement('a');
-                a.href = url;
-                a.download = `jadwal-aghna-${calendarYear}.json`;
-                document.body.appendChild(a);
-                a.click();
-                document.body.removeChild(a);
-                URL.revokeObjectURL(url);
-                showToast(`Backup JSON ${calendarYear} diunduh`);
+                setSyncStatus('Menyinkronkan jadwal dari link...');
+                const sep = feedUrl.includes('?') ? '&' : '?';
+                const res = await fetch(`${feedUrl}${sep}_t=${Date.now()}`, { cache: 'no-store' });
+                if (!res.ok) throw new Error(`HTTP ${res.status}`);
+
+                const parsed = await res.json();
+                const rawList = Array.isArray(parsed) ? parsed : (Array.isArray(parsed.jobs) ? parsed.jobs : null);
+                if (!rawList) throw new Error('Format feed tidak valid');
+
+                jobs = rawList.map(normalizeJob);
+                saveJobs();
+                renderCalendar();
+                renderJobs();
+                const jam = new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
+                setSyncStatus(`Terhubung ke feed • Update terakhir ${jam}`);
+                if (showFeedback) showToast(`Sinkronisasi berhasil (${jobs.length} job)`);
             } catch (e) {
-                console.error('Export JSON gagal:', e);
-                showToast('Gagal mengunduh file JSON');
+                console.warn('Gagal sync feed:', e);
+                setSyncStatus('Gagal ambil feed online — menampilkan data tersimpan di HP');
+                if (showFeedback) showToast('Gagal mengambil data dari link feed');
             }
         }
 
-        function importJobsJson(event) {
-            const file = event.target && event.target.files && event.target.files[0];
-            if (!file) return;
-            const reader = new FileReader();
-            reader.onload = () => {
-                try {
-                    const parsed = JSON.parse(String(reader.result || '{}'));
-                    const rawList = Array.isArray(parsed) ? parsed : (Array.isArray(parsed.jobs) ? parsed.jobs : null);
-                    if (!rawList) {
-                        showToast('Format file JSON tidak valid');
-                        return;
-                    }
-                    jobs = rawList.map(normalizeJob);
-                    saveJobs();
-                    renderCalendar();
-                    renderJobs();
-                    showToast(`Berhasil import ${jobs.length} jadwal`);
-                } catch (e) {
-                    console.error('Import JSON gagal:', e);
-                    showToast('File JSON rusak atau tidak bisa dibaca');
-                }
+        function statusBadgeClass(status) {
+            const map = {
+                'Lunas': 'bg-emerald-100 text-emerald-800',
+                'DP': 'bg-amber-100 text-amber-800',
+                'Selesai': 'bg-slate-200 text-slate-700',
+                'Booking': 'bg-blue-100 text-blue-800'
             };
-            reader.readAsText(file);
-            event.target.value = '';
+            return map[status] || 'bg-slate-100 text-slate-700';
+        }
+
+        function changeYear(delta) {
+            activeYear += delta;
+            document.getElementById('active-year-label').textContent = activeYear;
+            document.getElementById('list-year-label').textContent = activeYear;
+            renderCalendar();
+            renderJobs();
+        }
+
+        function selectMonth(monthIndex) {
+            selectedMonth = monthIndex;
+            renderCalendar();
+            renderJobs();
+            const summary = document.getElementById('selected-month-summary');
+            if (summary && window.innerWidth < 640) {
+                summary.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
         }
 
         function setViewMode(mode) {
             viewMode = mode;
-            const tabs = {
-                calendar: document.getElementById('tab-calendar'),
-                daily: document.getElementById('tab-daily'),
-                all: document.getElementById('tab-all')
-            };
+            const cal = document.getElementById('calendar-year-view');
+            const summary = document.getElementById('selected-month-summary');
+            const list = document.getElementById('all-jobs-list-view');
+            const btnCal = document.getElementById('btn-view-calendar');
+            const btnList = document.getElementById('btn-view-list');
 
-            Object.entries(tabs).forEach(([key, el]) => {
-                if (!el) return;
-                if (key === mode) {
-                    el.className = 'px-4 py-1.5 rounded-lg text-sm font-semibold transition bg-white text-slate-900 shadow-sm';
-                } else {
-                    el.className = 'px-4 py-1.5 rounded-lg text-sm font-semibold transition text-slate-600 hover:text-slate-900';
-                }
-            });
-
-            const calendarSection = document.getElementById('calendar-section');
-            const dateNavBar = document.getElementById('date-nav-bar');
-
-            if (calendarSection) calendarSection.classList.toggle('hidden', mode !== 'calendar');
-            if (dateNavBar) dateNavBar.classList.toggle('hidden', mode === 'all');
-
-            renderCalendar();
-            renderJobs();
-        }
-
-        function shiftDate(deltaDays) {
-            const parts = selectedDate.split('-').map(Number);
-            const d = new Date(parts[0], parts[1] - 1, parts[2] + deltaDays);
-            const y = d.getFullYear();
-            const m = String(d.getMonth() + 1).padStart(2, '0');
-            const day = String(d.getDate()).padStart(2, '0');
-            selectedDate = `${y}-${m}-${day}`;
-            calendarYear = y;
-            calendarMonth = d.getMonth();
-            syncDateControls();
-            renderCalendar();
-            renderJobs();
-        }
-
-        function goToOffset(offsetDays) {
-            const now = new Date();
-            const d = new Date(now.getFullYear(), now.getMonth(), now.getDate() + offsetDays);
-            const y = d.getFullYear();
-            const m = String(d.getMonth() + 1).padStart(2, '0');
-            const day = String(d.getDate()).padStart(2, '0');
-            selectedDate = `${y}-${m}-${day}`;
-            calendarYear = y;
-            calendarMonth = d.getMonth();
-            syncDateControls();
-            renderCalendar();
-            renderJobs();
-        }
-
-        function onDatePick(val) {
-            if (!val) return;
-            selectedDate = val;
-            const parts = val.split('-').map(Number);
-            if (parts.length === 3) {
-                calendarYear = parts[0];
-                calendarMonth = parts[1] - 1;
+            if (mode === 'calendar') {
+                cal.classList.remove('hidden');
+                summary.classList.remove('hidden');
+                list.classList.add('hidden');
+                btnCal.className = 'px-3 py-1.5 rounded-lg text-xs font-bold transition bg-white text-slate-900 shadow-sm';
+                btnList.className = 'px-3 py-1.5 rounded-lg text-xs font-bold transition text-slate-600 hover:text-slate-900';
+            } else {
+                cal.classList.add('hidden');
+                summary.classList.add('hidden');
+                list.classList.remove('hidden');
+                btnList.className = 'px-3 py-1.5 rounded-lg text-xs font-bold transition bg-white text-slate-900 shadow-sm';
+                btnCal.className = 'px-3 py-1.5 rounded-lg text-xs font-bold transition text-slate-600 hover:text-slate-900';
             }
-            syncDateControls();
-            renderCalendar();
             renderJobs();
         }
 
-        function shiftYear(delta) {
-            calendarYear += delta;
-            const parts = selectedDate.split('-').map(Number);
-            const day = Math.min(parts[2] || 1, new Date(calendarYear, calendarMonth + 1, 0).getDate());
-            selectedDate = `${calendarYear}-${String(calendarMonth + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
-            syncDateControls();
-            renderCalendar();
-            renderJobs();
+        function createJobCard(job) {
+            const card = document.createElement('div');
+            card.className = 'rounded-xl border border-slate-200 bg-slate-50/70 p-3 flex flex-col gap-2';
+            card.innerHTML = `
+                <div class="flex items-start justify-between gap-2">
+                    <div class="min-w-0">
+                        <p class="text-[11px] font-bold text-amber-700">${formatDateIndo(job.date)} • ${job.time || '-'}</p>
+                        <h3 class="text-sm font-extrabold text-slate-900 truncate">${escapeHtml(job.client)}</h3>
+                    </div>
+                    <span class="px-2 py-0.5 rounded-full text-[11px] font-bold shrink-0 ${statusBadgeClass(job.status)}">${escapeHtml(job.status)}</span>
+                </div>
+                <div class="text-xs text-slate-600 space-y-0.5">
+                    ${job.pkg ? `<p><span class="font-semibold text-slate-700">Paket:</span> ${escapeHtml(job.pkg)}</p>` : ''}
+                    ${job.location ? `<p><span class="font-semibold text-slate-700">Lokasi:</span> ${escapeHtml(job.location)}</p>` : ''}
+                    ${job.team ? `<p><span class="font-semibold text-slate-700">Tim:</span> ${escapeHtml(job.team)}</p>` : ''}
+                    ${job.notes ? `<p class="text-slate-500 italic">${escapeHtml(job.notes)}</p>` : ''}
+                </div>
+                <div class="flex items-center justify-end gap-2 pt-1 border-t border-slate-200/70">
+                    <button type="button" onclick="openJobModal('${job.id}')" class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-xs font-semibold text-slate-700 hover:bg-slate-100">Edit</button>
+                    <button type="button" onclick="deleteJob('${job.id}')" class="px-2.5 py-1 rounded-lg bg-red-50 border border-red-100 text-xs font-semibold text-red-600 hover:bg-red-100">Hapus</button>
+                </div>
+            `;
+            return card;
         }
 
-        function selectMonthInYear(monthIdx) {
-            calendarMonth = monthIdx;
-            const parts = selectedDate.split('-').map(Number);
-            const day = Math.min(parts[2] || 1, new Date(calendarYear, calendarMonth + 1, 0).getDate());
-            selectedDate = `${calendarYear}-${String(calendarMonth + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
-            syncDateControls();
-            renderCalendar();
-            renderJobs();
-            const panel = document.getElementById('month-jobs-panel');
-            if (panel) panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-        }
-
-        function goToTodayCalendar() {
-            const now = new Date();
-            calendarYear = now.getFullYear();
-            calendarMonth = now.getMonth();
-            selectedDate = getTodayISO();
-            syncDateControls();
-            renderCalendar();
-            renderJobs();
-        }
-
-        function syncDateControls() {
-            const picker = document.getElementById('date-picker');
-            if (picker) picker.value = selectedDate;
-
-            const heading = document.getElementById('selected-date-heading');
-            if (heading) {
-                const today = getTodayISO();
-                if (selectedDate === today) {
-                    heading.textContent = `Hari Ini • ${formatDateIndo(selectedDate)}`;
-                } else {
-                    heading.textContent = formatDateIndo(selectedDate);
-                }
-            }
-        }
-
-        function getDensityClass(count) {
-            if (count <= 0) return 'bg-white border-slate-200 text-slate-700 hover:bg-slate-50';
-            if (count === 1) return 'bg-emerald-50 border-emerald-300 text-emerald-900 hover:bg-emerald-100/70';
-            if (count === 2) return 'bg-yellow-50 border-yellow-300 text-yellow-900 hover:bg-yellow-100/70';
-            if (count === 3) return 'bg-blue-50 border-blue-300 text-blue-900 hover:bg-blue-100/70';
-            if (count === 4) return 'bg-pink-50 border-pink-300 text-pink-900 hover:bg-pink-100/70';
-            if (count === 5) return 'bg-rose-50 border-rose-300 text-rose-900 hover:bg-rose-100/70';
-            return 'bg-gradient-to-br from-amber-200 via-yellow-300 to-amber-400 border-amber-500 text-slate-950 font-semibold';
+        function escapeHtml(str) {
+            return String(str || '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
         }
 
         function renderCalendar() {
-            const grid = document.getElementById('calendar-grid');
-            const label = document.getElementById('calendar-month-label');
-            const monthBar = document.getElementById('month-selector-bar');
-            if (!grid || !label) return;
+            const container = document.getElementById('calendar-year-view');
+            if (!container) return;
+            container.innerHTML = '';
 
-            label.textContent = `Kalender Tahun ${calendarYear}`;
+            MONTHS_ID.forEach((monthName, idx) => {
+                const prefix = `${activeYear}-${String(idx + 1).padStart(2, '0')}-`;
+                const count = jobs.filter(j => j.date.startsWith(prefix)).length;
+                const isSelected = idx === selectedMonth;
 
-            const countByDate = {};
-            const countByMonth = new Array(12).fill(0);
-            jobs.forEach(j => {
-                countByDate[j.date] = (countByDate[j.date] || 0) + 1;
-                const parts = String(j.date || '').split('-');
-                if (parts.length === 3 && Number(parts[0]) === calendarYear) {
-                    const mIdx = Number(parts[1]) - 1;
-                    if (mIdx >= 0 && mIdx < 12) countByMonth[mIdx] += 1;
-                }
-            });
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.onclick = () => selectMonth(idx);
+                btn.className = isSelected
+                    ? 'text-left rounded-2xl p-3.5 border-2 border-amber-400 bg-slate-900 text-white shadow-md transition'
+                    : 'text-left rounded-2xl p-3.5 border border-slate-200 bg-white hover:border-amber-300 hover:shadow-sm transition';
 
-            const todayISO = getTodayISO();
-
-            if (monthBar) {
-                monthBar.innerHTML = Array.from({ length: 12 }, (_, mIdx) => {
-                    const mName = new Date(calendarYear, mIdx, 1).toLocaleDateString('id-ID', { month: 'short' });
-                    const active = mIdx === calendarMonth;
-                    const mCount = countByMonth[mIdx];
-                    return `
-                        <button type="button" onclick="selectMonthInYear(${mIdx})" class="px-3 py-1.5 rounded-xl text-xs font-semibold shrink-0 border transition inline-flex items-center gap-1.5 ${active ? 'bg-slate-900 text-amber-300 border-slate-900 shadow-sm' : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'}">
-                            <span>${escapeHtml(mName)}</span>
-                            ${mCount > 0 ? `<span class="px-1.5 py-0.5 rounded-full text-[10px] ${active ? 'bg-amber-400/20 text-amber-200' : 'bg-slate-200 text-slate-700'}">${mCount}</span>` : ''}
-                        </button>
-                    `;
-                }).join('');
-            }
-
-            let yearHtml = '';
-            const dayHeaders = ['M', 'S', 'S', 'R', 'K', 'J', 'S'];
-
-            for (let mIdx = 0; mIdx < 12; mIdx++) {
-                const monthDate = new Date(calendarYear, mIdx, 1);
-                const monthTitle = monthDate.toLocaleDateString('id-ID', { month: 'long' });
-                const firstDay = monthDate.getDay();
-                const daysInMonth = new Date(calendarYear, mIdx + 1, 0).getDate();
-                const isSelectedMonth = mIdx === calendarMonth;
-
-                let daysHtml = '';
-                for (let i = 0; i < firstDay; i++) {
-                    daysHtml += `<div class="h-7 rounded-md"></div>`;
-                }
-
-                for (let day = 1; day <= daysInMonth; day++) {
-                    const iso = `${calendarYear}-${String(mIdx + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
-                    const count = countByDate[iso] || 0;
-                    const isSelected = iso === selectedDate;
-                    const isToday = iso === todayISO;
-                    const density = getDensityClass(count);
-                    const ring = isSelected ? 'ring-2 ring-amber-500 ring-offset-1 z-10' : '';
-
-                    daysHtml += `
-                        <button type="button" onclick="selectCalendarDate('${iso}')" title="${escapeHtml(formatDateIndo(iso))} (${count} job)" class="h-7 rounded-md border text-[11px] flex items-center justify-center relative transition ${density} ${ring} ${isToday ? 'underline decoration-2 decoration-amber-600' : ''}">
-                            <span>${day}</span>
-                            ${count > 0 ? `<span class="w-1.5 h-1.5 rounded-full bg-slate-900/70 absolute bottom-0.5 right-0.5"></span>` : ''}
-                        </button>
-                    `;
-                }
-
-                yearHtml += `
-                    <div id="year-month-card-${mIdx}" class="rounded-2xl border p-3 space-y-2 transition ${isSelectedMonth ? 'border-amber-400 bg-amber-50/20 ring-1 ring-amber-300' : 'border-slate-200/90 bg-slate-50/40'}">
-                        <div class="flex items-center justify-between">
-                            <button type="button" onclick="selectMonthInYear(${mIdx})" class="text-sm font-bold text-slate-900 hover:text-amber-700 transition">
-                                ${escapeHtml(monthTitle)}
-                            </button>
-                            <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full ${countByMonth[mIdx] > 0 ? 'bg-amber-100 text-amber-900' : 'bg-slate-200/70 text-slate-500'}">
-                                ${countByMonth[mIdx]} job
-                            </span>
-                        </div>
-                        <div class="grid grid-cols-7 gap-0.5 text-center text-[10px] font-semibold text-slate-400">
-                            ${dayHeaders.map(h => `<div>${h}</div>`).join('')}
-                        </div>
-                        <div class="grid grid-cols-7 gap-0.5">
-                            ${daysHtml}
-                        </div>
+                btn.innerHTML = `
+                    <div class="flex items-center justify-between gap-2 mb-2">
+                        <span class="text-sm font-extrabold">${monthName}</span>
+                        <span class="px-2 py-0.5 rounded-full text-[11px] font-bold ${isSelected ? 'bg-amber-400 text-slate-900' : (count > 0 ? 'bg-amber-100 text-amber-800' : 'bg-slate-100 text-slate-500')}">
+                            ${count} Job
+                        </span>
                     </div>
+                    <p class="text-[11px] ${isSelected ? 'text-slate-300' : 'text-slate-500'}">
+                        ${count > 0 ? 'Ketuk untuk lihat jadwal' : 'Belum ada jadwal'}
+                    </p>
                 `;
-            }
-
-            grid.innerHTML = yearHtml;
-            renderMonthJobsPanel();
-            if (typeof lucide !== 'undefined') lucide.createIcons();
-        }
-
-        function renderMonthJobsPanel() {
-            const heading = document.getElementById('month-jobs-heading');
-            const badge = document.getElementById('month-jobs-badge');
-            const list = document.getElementById('month-jobs-list');
-            if (!heading || !badge || !list) return;
-
-            const monthName = new Date(calendarYear, calendarMonth, 1).toLocaleDateString('id-ID', {
-                month: 'long',
-                year: 'numeric'
+                container.appendChild(btn);
             });
-            heading.textContent = monthName;
-
-            const prefix = `${calendarYear}-${String(calendarMonth + 1).padStart(2, '0')}-`;
-            const monthJobs = jobs
-                .filter(j => String(j.date || '').startsWith(prefix))
-                .sort((a, b) => {
-                    if (a.date !== b.date) return a.date.localeCompare(b.date);
-                    return (a.startTime || '99:99').localeCompare(b.startTime || '99:99');
-                });
-
-            badge.textContent = `${monthJobs.length} job`;
-
-            if (monthJobs.length === 0) {
-                list.innerHTML = `<p class="text-xs text-slate-500 py-2">Belum ada job di ${escapeHtml(monthName)}.</p>`;
-                return;
-            }
-
-            list.innerHTML = monthJobs.map(job => {
-                const timeText = job.startTime ? `${job.startTime}${job.endTime ? `-${job.endTime}` : ''}` : 'Jam fleksibel';
-                const isSelected = job.date === selectedDate;
-                return `
-                    <button type="button" onclick="selectCalendarDate('${escapeHtml(job.date)}')" class="w-full text-left p-2.5 rounded-xl border transition flex items-center justify-between gap-2 ${isSelected ? 'bg-white border-amber-400 shadow-sm' : 'bg-white/80 border-slate-200/80 hover:bg-white'}">
-                        <div class="min-w-0">
-                            <p class="text-xs font-bold text-slate-900 truncate">${escapeHtml(job.vendor)}</p>
-                            <p class="text-[11px] text-slate-500 truncate">${escapeHtml(formatDateIndo(job.date))} • ${escapeHtml(timeText)}</p>
-                        </div>
-                        <span class="px-2 py-0.5 rounded-lg text-[10px] font-bold bg-amber-100 text-amber-900 shrink-0">${escapeHtml(job.category)}</span>
-                    </button>
-                `;
-            }).join('');
-        }
-
-        function selectCalendarDate(iso) {
-            selectedDate = iso;
-            const parts = iso.split('-').map(Number);
-            if (parts.length === 3) {
-                calendarYear = parts[0];
-                calendarMonth = parts[1] - 1;
-            }
-            syncDateControls();
-            renderCalendar();
-            renderJobs();
-        }
-
-        function getStatusBadge(status) {
-            if (status === 'Berlangsung') {
-                return '<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold bg-blue-50 text-blue-700 border border-blue-200">Berlangsung</span>';
-            }
-            if (status === 'Selesai') {
-                return '<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">Selesai</span>';
-            }
-            return '<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold bg-amber-50 text-amber-700 border border-amber-200">Terjadwal</span>';
-        }
-
-        function matchesSearch(job, query) {
-            if (!query) return true;
-            const q = query.toLowerCase();
-            const videoText = VIDEO_SERVICES.map(s => {
-                const v = job.videoServices[s.prop];
-                return v && v.enabled ? `${s.label} ${v.vendor} ${v.packageName}` : '';
-            }).join(' ');
-
-            const haystack = [
-                job.vendor,
-                job.client,
-                job.category,
-                job.packageName,
-                job.event,
-                (job.entertainment || []).join(' '),
-                videoText,
-                job.location,
-                job.shareLoc,
-                job.photographer,
-                job.notes,
-                job.specialNotes
-            ].join(' ').toLowerCase();
-
-            return haystack.includes(q);
         }
 
         function renderJobs() {
-            const container = document.getElementById('jobs-container');
-            const query = (document.getElementById('search-input')?.value || '').trim();
-            if (!container) return;
+            // Render Ringkasan Bulan Dipilih
+            const monthTitle = document.getElementById('selected-month-title');
+            const monthCount = document.getElementById('selected-month-count');
+            const monthListEl = document.getElementById('selected-month-jobs');
 
-            const dayJobs = jobs.filter(j => j.date === selectedDate);
-            const statDay = document.getElementById('stat-day-total');
-            const statSched = document.getElementById('stat-scheduled');
-            const statOngoing = document.getElementById('stat-ongoing');
-            const statDone = document.getElementById('stat-done');
+            const prefix = `${activeYear}-${String(selectedMonth + 1).padStart(2, '0')}-`;
+            const monthJobs = jobs
+                .filter(j => j.date.startsWith(prefix))
+                .sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time));
 
-            if (statDay) statDay.textContent = String(dayJobs.length);
-            if (statSched) statSched.textContent = String(dayJobs.filter(j => j.status === 'Terjadwal').length);
-            if (statOngoing) statOngoing.textContent = String(dayJobs.filter(j => j.status === 'Berlangsung').length);
-            if (statDone) statDone.textContent = String(dayJobs.filter(j => j.status === 'Selesai').length);
+            if (monthTitle) monthTitle.textContent = `${MONTHS_ID[selectedMonth]} ${activeYear}`;
+            if (monthCount) monthCount.textContent = `${monthJobs.length} Job`;
 
-            let filtered = viewMode === 'all' ? [...jobs] : [...dayJobs];
-            filtered = filtered.filter(j => matchesSearch(j, query));
-            filtered.sort((a, b) => {
-                if (a.date !== b.date) return a.date.localeCompare(b.date);
-                return (a.startTime || '99:99').localeCompare(b.startTime || '99:99');
-            });
-
-            if (filtered.length === 0) {
-                container.innerHTML = `
-                    <div class="bg-white rounded-2xl border border-slate-200/80 p-10 text-center space-y-3">
-                        <div class="w-12 h-12 rounded-2xl bg-slate-100 text-slate-400 flex items-center justify-center mx-auto">
-                            <i data-lucide="calendar-x" class="w-6 h-6"></i>
-                        </div>
-                        <div>
-                            <h3 class="text-sm font-bold text-slate-800">Belum ada jadwal job</h3>
-                            <p class="text-xs text-slate-500 mt-1">${query ? 'Tidak ada jadwal yang cocok dengan pencarian.' : 'Klik tombol "Tambah Job" untuk mencatat jadwal baru.'}</p>
-                        </div>
-                    </div>
-                `;
-                if (typeof lucide !== 'undefined') lucide.createIcons();
-                return;
+            if (monthListEl) {
+                monthListEl.innerHTML = '';
+                if (monthJobs.length === 0) {
+                    monthListEl.innerHTML = `<p class="text-xs text-slate-500 bg-slate-50 rounded-xl p-3 text-center">Belum ada jadwal job di bulan ${MONTHS_ID[selectedMonth]} ${activeYear}.</p>`;
+                } else {
+                    monthJobs.forEach(job => monthListEl.appendChild(createJobCard(job)));
+                }
             }
 
-            container.innerHTML = filtered.map(job => {
-                const timeRange = [job.startTime, job.endTime].filter(Boolean).join(' - ');
-                const safeMapsUrl = sanitizeUrl(job.shareLoc);
+            // Render Semua Job Tahun Aktif
+            const allContainer = document.getElementById('all-jobs-container');
+            if (allContainer) {
+                const q = (document.getElementById('search-job-input')?.value || '').trim().toLowerCase();
+                const yearJobs = jobs
+                    .filter(j => j.date.startsWith(`${activeYear}-`))
+                    .filter(j => !q || `${j.client} ${j.location} ${j.team} ${j.pkg} ${j.notes}`.toLowerCase().includes(q))
+                    .sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time));
 
-                const activeVideos = VIDEO_SERVICES
-                    .map(s => ({ ...s, data: job.videoServices[s.prop] }))
-                    .filter(s => s.data && s.data.enabled);
-
-                const videoHtml = activeVideos.length > 0 ? `
-                    <div class="flex flex-wrap gap-1.5 pt-2">
-                        ${activeVideos.map(v => {
-                            const detail = [v.data.vendor, v.data.packageName].filter(Boolean).join(' • ');
-                            return `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-900 text-amber-300">${escapeHtml(v.label)}${detail ? `: <span class="text-white font-normal">${escapeHtml(detail)}</span>` : ''}</span>`;
-                        }).join('')}
-                    </div>
-                ` : '';
-
-                const entHtml = (job.entertainment && job.entertainment.length > 0) ? `
-                    <div class="text-xs text-slate-600"><span class="font-semibold text-slate-700">Hiburan / Adat:</span> ${escapeHtml(job.entertainment.join(', '))}</div>
-                ` : '';
-
-                return `
-                    <article class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-4 sm:p-5 space-y-3 hover:border-slate-300 transition">
-                        <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
-                            <div class="space-y-1 min-w-0">
-                                <div class="flex flex-wrap items-center gap-2">
-                                    <span class="px-2.5 py-0.5 rounded-lg text-xs font-bold bg-amber-100 text-amber-900">${escapeHtml(job.category)}</span>
-                                    ${viewMode === 'all' ? `<span class="text-xs font-semibold text-slate-500">${escapeHtml(formatDateIndo(job.date))}</span>` : ''}
-                                    ${getStatusBadge(job.status)}
-                                </div>
-                                <h3 class="text-base sm:text-lg font-bold text-slate-900 break-words">${escapeHtml(job.vendor)}</h3>
-                                ${job.client ? `<p class="text-sm text-slate-600">Klien: <span class="font-medium text-slate-800">${escapeHtml(job.client)}</span></p>` : ''}
-                                ${job.packageName ? `<p class="text-xs text-slate-500">Paket: ${escapeHtml(job.packageName)}</p>` : ''}
-                            </div>
-                            <div class="flex items-center gap-1.5 shrink-0">
-                                <button type="button" onclick="openJobModal('${escapeHtml(job.id)}')" class="p-2 rounded-xl text-slate-500 hover:text-slate-900 hover:bg-slate-100 transition" title="Edit">
-                                    <i data-lucide="pencil" class="w-4 h-4"></i>
-                                </button>
-                                <button type="button" onclick="openDeleteModal('${escapeHtml(job.id)}')" class="p-2 rounded-xl text-rose-500 hover:text-rose-700 hover:bg-rose-50 transition" title="Hapus">
-                                    <i data-lucide="trash-2" class="w-4 h-4"></i>
-                                </button>
-                            </div>
-                        </div>
-
-                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2 text-xs text-slate-600 pt-1 border-t border-slate-100">
-                            ${timeRange ? `<div class="flex items-center gap-1.5"><i data-lucide="clock" class="w-3.5 h-3.5 text-slate-400"></i><span>Jam: <strong>${escapeHtml(timeRange)}</strong></span></div>` : ''}
-                            ${job.akadTime ? `<div class="flex items-center gap-1.5"><i data-lucide="sparkles" class="w-3.5 h-3.5 text-amber-500"></i><span>Jam Akad/Acara: <strong>${escapeHtml(job.akadTime)}</strong></span></div>` : ''}
-                            ${job.event ? `<div class="flex items-center gap-1.5"><i data-lucide="mic" class="w-3.5 h-3.5 text-slate-400"></i><span>Pemandu Acara: <strong>${escapeHtml(job.event)}</strong></span></div>` : ''}
-                            ${job.location ? `<div class="flex items-center gap-1.5"><i data-lucide="map-pin" class="w-3.5 h-3.5 text-slate-400"></i><span class="truncate">${escapeHtml(job.location)}</span></div>` : ''}
-                            ${job.photographer ? `<div class="flex items-center gap-1.5"><i data-lucide="camera" class="w-3.5 h-3.5 text-slate-400"></i><span>Fotografer: <strong>${escapeHtml(job.photographer)}</strong></span></div>` : ''}
-                            ${safeMapsUrl ? `<div class="flex items-center gap-1.5"><i data-lucide="navigation" class="w-3.5 h-3.5 text-blue-500"></i><a href="${escapeHtml(safeMapsUrl)}" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline font-semibold">Buka Share Lok</a></div>` : ''}
-                        </div>
-
-                        ${entHtml}
-                        ${videoHtml}
-
-                        ${job.notes ? `<p class="text-xs text-slate-600 bg-slate-50 rounded-xl p-2.5 border border-slate-100"><strong>Catatan:</strong> ${escapeHtml(job.notes)}</p>` : ''}
-                        ${job.specialNotes ? `<p class="text-xs text-amber-900 bg-amber-50 rounded-xl p-2.5 border border-amber-200"><strong>Catatan Khusus:</strong> ${escapeHtml(job.specialNotes)}</p>` : ''}
-                    </article>
-                `;
-            }).join('');
-
-            if (typeof lucide !== 'undefined') lucide.createIcons();
+                allContainer.innerHTML = '';
+                if (yearJobs.length === 0) {
+                    allContainer.innerHTML = `<p class="text-xs text-slate-500 bg-slate-50 rounded-xl p-4 text-center">Tidak ada jadwal yang cocok di tahun ${activeYear}.</p>`;
+                } else {
+                    yearJobs.forEach(job => allContainer.appendChild(createJobCard(job)));
+                }
+            }
         }
 
-        function openJobModal(jobId = null) {
+        function openJobModal(jobId = '') {
             const modal = document.getElementById('job-modal');
-            const form = document.getElementById('job-form');
             const title = document.getElementById('modal-title');
-            if (!modal || !form) return;
-
-            form.reset();
-            document.getElementById('job-id').value = '';
-            document.getElementById('job-date').value = selectedDate;
-
-            VIDEO_SERVICES.forEach(s => {
-                const cb = document.getElementById(`job-${s.key}`);
-                if (cb) cb.checked = false;
-                toggleVideoServiceFields(s.key);
-            });
+            const idInput = document.getElementById('job-id');
+            const dateInput = document.getElementById('job-date');
+            const timeInput = document.getElementById('job-time');
+            const clientInput = document.getElementById('job-client');
+            const pkgInput = document.getElementById('job-package');
+            const statusInput = document.getElementById('job-status');
+            const locInput = document.getElementById('job-location');
+            const teamInput = document.getElementById('job-team');
+            const notesInput = document.getElementById('job-notes');
 
             if (jobId) {
                 const job = jobs.find(j => j.id === jobId);
                 if (!job) return;
-                if (title) title.textContent = 'Edit Jadwal Job';
-                document.getElementById('job-id').value = job.id;
-                document.getElementById('job-vendor').value = job.vendor;
-                document.getElementById('job-client').value = job.client;
-                document.getElementById('job-date').value = job.date;
-                document.getElementById('job-category').value = job.category;
-                document.getElementById('job-package-name').value = job.packageName;
-                document.getElementById('job-start').value = job.startTime;
-                document.getElementById('job-end').value = job.endTime;
-                document.getElementById('job-akad-time').value = job.akadTime;
-                document.getElementById('job-event').value = job.event;
-                document.getElementById('job-location').value = job.location;
-                document.getElementById('job-share-loc').value = job.shareLoc;
-                document.getElementById('job-phone').value = job.phone;
-                document.getElementById('job-status').value = job.status;
-                document.getElementById('job-photographer').value = job.photographer;
-                document.getElementById('job-notes').value = job.notes;
-                document.getElementById('job-special-notes').value = job.specialNotes;
-
-                const entSet = new Set(job.entertainment || []);
-                document.querySelectorAll('input[name="job-entertainment"]').forEach(cb => {
-                    cb.checked = entSet.has(cb.value);
-                });
-
-                VIDEO_SERVICES.forEach(s => {
-                    const data = job.videoServices[s.prop] || { enabled: false, vendor: '', packageName: '' };
-                    const cb = document.getElementById(`job-${s.key}`);
-                    const vInput = document.getElementById(`job-${s.key}-vendor`);
-                    const pInput = document.getElementById(`job-${s.key}-package`);
-                    if (cb) cb.checked = Boolean(data.enabled);
-                    if (vInput) vInput.value = data.vendor || '';
-                    if (pInput) pInput.value = data.packageName || '';
-                    toggleVideoServiceFields(s.key);
-                });
-            } else if (title) {
+                title.textContent = 'Edit Job';
+                idInput.value = job.id;
+                dateInput.value = job.date;
+                timeInput.value = job.time || '08:00';
+                clientInput.value = job.client;
+                pkgInput.value = job.pkg || '';
+                statusInput.value = job.status || 'Booking';
+                locInput.value = job.location || '';
+                teamInput.value = job.team || '';
+                notesInput.value = job.notes || '';
+            } else {
                 title.textContent = 'Tambah Job Baru';
+                idInput.value = '';
+                const m = String(selectedMonth + 1).padStart(2, '0');
+                dateInput.value = `${activeYear}-${m}-01`;
+                timeInput.value = '08:00';
+                clientInput.value = '';
+                pkgInput.value = '';
+                statusInput.value = 'Booking';
+                locInput.value = '';
+                teamInput.value = '';
+                notesInput.value = '';
             }
 
             modal.classList.remove('hidden');
             modal.classList.add('flex');
-            if (typeof lucide !== 'undefined') lucide.createIcons();
         }
 
         function closeJobModal() {
             const modal = document.getElementById('job-modal');
-            if (!modal) return;
             modal.classList.add('hidden');
             modal.classList.remove('flex');
         }
 
         function handleSaveJob(event) {
             event.preventDefault();
-            try {
-                const id = document.getElementById('job-id').value.trim();
-                const entertainment = Array.from(document.querySelectorAll('input[name="job-entertainment"]:checked')).map(cb => cb.value);
+            const id = document.getElementById('job-id').value.trim();
+            const payload = normalizeJob({
+                id: id || undefined,
+                date: document.getElementById('job-date').value,
+                time: document.getElementById('job-time').value,
+                client: document.getElementById('job-client').value.trim(),
+                pkg: document.getElementById('job-package').value.trim(),
+                status: document.getElementById('job-status').value,
+                location: document.getElementById('job-location').value.trim(),
+                team: document.getElementById('job-team').value.trim(),
+                notes: document.getElementById('job-notes').value.trim()
+            });
 
-                const videoServices = {};
-                VIDEO_SERVICES.forEach(s => {
-                    const enabled = Boolean(document.getElementById(`job-${s.key}`)?.checked);
-                    const vendor = (document.getElementById(`job-${s.key}-vendor`)?.value || '').trim();
-                    const packageName = (document.getElementById(`job-${s.key}-package`)?.value || '').trim();
-                    videoServices[s.prop] = { enabled, vendor, packageName };
-                });
-
-                const jobData = normalizeJob({
-                    id: id || String(Date.now()),
-                    vendor: document.getElementById('job-vendor').value,
-                    client: document.getElementById('job-client').value,
-                    date: document.getElementById('job-date').value,
-                    category: document.getElementById('job-category').value,
-                    packageName: document.getElementById('job-package-name').value,
-                    startTime: document.getElementById('job-start').value,
-                    endTime: document.getElementById('job-end').value,
-                    akadTime: document.getElementById('job-akad-time').value,
-                    event: document.getElementById('job-event').value,
-                    entertainment,
-                    videoServices,
-                    location: document.getElementById('job-location').value,
-                    shareLoc: document.getElementById('job-share-loc').value,
-                    phone: document.getElementById('job-phone').value,
-                    status: document.getElementById('job-status').value,
-                    photographer: document.getElementById('job-photographer').value,
-                    notes: document.getElementById('job-notes').value,
-                    specialNotes: document.getElementById('job-special-notes').value
-                });
-
-                if (id) {
-                    const idx = jobs.findIndex(j => j.id === id);
-                    if (idx !== -1) jobs[idx] = jobData;
-                    else jobs.push(jobData);
-                    showToast('Jadwal berhasil diperbarui');
-                } else {
-                    jobs.push(jobData);
-                    showToast('Jadwal baru ditambahkan');
-                }
-
-                selectedDate = jobData.date;
-                const parts = selectedDate.split('-').map(Number);
-                if (parts.length === 3) {
-                    calendarYear = parts[0];
-                    calendarMonth = parts[1] - 1;
-                }
-
-                saveJobs();
-                closeJobModal();
-                syncDateControls();
-                renderCalendar();
-                renderJobs();
-            } catch (e) {
-                console.error('Error menyimpan job:', e);
-                showToast('Terjadi kesalahan saat menyimpan jadwal');
+            if (id) {
+                jobs = jobs.map(j => (j.id === id ? payload : j));
+                showToast('Jadwal berhasil diperbarui');
+            } else {
+                jobs.push(payload);
+                showToast('Jadwal baru ditambahkan');
             }
+
+            const [y, m] = payload.date.split('-');
+            if (y && m) {
+                activeYear = Number(y);
+                selectedMonth = Number(m) - 1;
+                document.getElementById('active-year-label').textContent = activeYear;
+                document.getElementById('list-year-label').textContent = activeYear;
+            }
+
+            saveJobs();
+            renderCalendar();
+            renderJobs();
+            closeJobModal();
         }
 
-        function openDeleteModal(jobId) {
-            const job = jobs.find(j => j.id === jobId);
-            if (!job) return;
-            pendingDeleteId = jobId;
-            const label = document.getElementById('delete-job-label');
-            if (label) label.textContent = `${job.vendor} (${formatDateIndo(job.date)})`;
-            const confirmBtn = document.getElementById('confirm-delete-btn');
-            if (confirmBtn) {
-                confirmBtn.onclick = () => {
-                    jobs = jobs.filter(j => j.id !== pendingDeleteId);
-                    pendingDeleteId = null;
+        function deleteJob(jobId) {
+            jobs = jobs.filter(j => j.id !== jobId);
+            saveJobs();
+            renderCalendar();
+            renderJobs();
+            showToast('Jadwal dihapus');
+        }
+
+        function exportJobsJson() {
+            const blob = new Blob([JSON.stringify({ jobs }, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `jadwal-aghna-${activeYear}.json`;
+            a.click();
+            URL.revokeObjectURL(url);
+            showToast('File JSON jadwal berhasil diunduh');
+        }
+
+        function importJobsJson(event) {
+            const file = event.target.files?.[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = () => {
+                try {
+                    const parsed = JSON.parse(String(reader.result || '{}'));
+                    const rawList = Array.isArray(parsed) ? parsed : (Array.isArray(parsed.jobs) ? parsed.jobs : null);
+                    if (!rawList) throw new Error('Format tidak sesuai');
+                    jobs = rawList.map(normalizeJob);
                     saveJobs();
-                    closeDeleteModal();
                     renderCalendar();
                     renderJobs();
-                    showToast('Jadwal dihapus');
-                };
-            }
-            const modal = document.getElementById('delete-modal');
-            if (modal) {
-                modal.classList.remove('hidden');
-                modal.classList.add('flex');
-            }
-        }
-
-        function closeDeleteModal() {
-            const modal = document.getElementById('delete-modal');
-            if (!modal) return;
-            modal.classList.add('hidden');
-            modal.classList.remove('flex');
-        }
-
-        function showToast(message) {
-            const toast = document.getElementById('toast');
-            const label = document.getElementById('toast-message');
-            if (!toast || !label) return;
-            label.textContent = message;
-            toast.classList.remove('hidden');
-            toast.classList.add('flex');
-            if (typeof lucide !== 'undefined') lucide.createIcons();
-            clearTimeout(window.__toastTimer);
-            window.__toastTimer = setTimeout(() => {
-                toast.classList.add('hidden');
-                toast.classList.remove('flex');
-            }, 2600);
+                    showToast(`Berhasil import ${jobs.length} jadwal`);
+                } catch (e) {
+                    console.warn('Gagal import JSON:', e);
+                    showToast('File JSON tidak valid');
+                } finally {
+                    event.target.value = '';
+                }
+            };
+            reader.readAsText(file);
         }
 
         document.addEventListener('DOMContentLoaded', () => {
-            loadBrandLogo();
             loadJobs();
             const todayLabel = document.getElementById('today-date-label');
             if (todayLabel) {
                 todayLabel.textContent = `Hari ini: ${formatDateIndo(getTodayISO())}`;
             }
-            syncDateControls();
+            document.getElementById('active-year-label').textContent = activeYear;
+            document.getElementById('list-year-label').textContent = activeYear;
             setViewMode('calendar');
+            renderCalendar();
+            renderJobs();
+            syncRemoteJobs(false);
             if (typeof lucide !== 'undefined') lucide.createIcons();
         });
     </script>
