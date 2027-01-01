@@ -598,6 +598,16 @@
             }
         }
 
+        function isLockedTeamLink() {
+            try {
+                const params = new URLSearchParams(window.location.search);
+                const queryView = params.get('view');
+                return queryView === 'readonly' || queryView === 'tim' || Boolean(getFeedUrl());
+            } catch (e) {
+                return false;
+            }
+        }
+
         function applyReadOnlyUI() {
             const btnAddHeader = document.getElementById('btn-add-job-header');
             const btnAddDate = document.getElementById('btn-add-job-date');
@@ -609,6 +619,10 @@
             if (btnAddHeader) btnAddHeader.classList.toggle('hidden', isReadOnlyMode);
             if (btnAddDate) btnAddDate.classList.toggle('hidden', isReadOnlyMode);
             if (labelImport) labelImport.classList.toggle('hidden', isReadOnlyMode);
+
+            if (btnToggle) {
+                btnToggle.classList.toggle('hidden', isLockedTeamLink());
+            }
 
             if (btnToggle && labelToggle) {
                 if (isReadOnlyMode) {
